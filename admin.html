@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="kn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title data-i18n-title="admin.title">School Admin | M.N.M High School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="M.N.M High School home">
+          <img class="brand-mark" src="logo.svg" alt="" aria-hidden="true" />
+          <div class="brand-text">
+            <strong data-i18n="brand.name">M.N.M High School</strong>
+            <span class="brand-affiliation"><span class="affiliation-full" data-i18n="brand.affiliation">(Affiliated to Karnataka School Examination and Assessment Board (KSEAB))</span><span class="affiliation-short" data-i18n="brand.affiliation.short">(KSEAB affiliated)</span></span>
+            <span data-i18n="brand.location">Vidyagiri, Gangavathi</span>
+          </div>
+        </a>
+
+        <div class="nav-right">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="nav-menu">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <a href="about.html" data-i18n="nav.about">About</a>
+            <a href="academics.html" data-i18n="nav.academics">Academics</a>
+            <a href="admissions.html" data-i18n="nav.admissions">Admissions</a>
+            <a href="facilities.html" data-i18n="nav.facilities">Facilities</a>
+            <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+            <a href="contact.html" data-i18n="nav.contact">Contact</a>
+            <a href="alumni.html" data-i18n="nav.alumni">Alumni Connect</a>
+            <a class="nav-enquire-mobile" href="contact.html" data-i18n="nav.enquire">Enquire</a>
+          </div>
+
+          <a class="nav-enquire" href="contact.html" data-i18n="nav.enquire">Enquire</a>
+
+          <button class="lang-toggle" type="button" data-lang-toggle aria-label="Toggle language">
+            ಕನ್ನಡ
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="admin-shell">
+      <p class="form-status admin-status" data-admin-status role="status" aria-live="polite" hidden></p>
+
+      <section class="contact-card admin-panel" data-admin-login hidden>
+        <h2 data-i18n="admin.signIn">Sign in</h2>
+        <form class="admin-form" data-admin-login-form>
+          <div>
+            <label for="admin-email" data-i18n="admin.email">Staff email</label>
+            <input class="field" id="admin-email" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div>
+            <label for="admin-password" data-i18n="admin.password">Password</label>
+            <input class="field" id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-i18n="admin.signIn">Sign in</button>
+            <button class="btn btn-secondary" type="button" data-admin-reset-password data-i18n="admin.resetPassword">Reset password</button>
+          </div>
+        </form>
+        <p data-i18n="admin.verifyAfterSignIn">Sign in first. If this account is not verified, verification options will appear next.</p>
+      </section>
+
+      <section class="contact-card admin-panel" data-admin-verification hidden>
+        <h2 data-i18n="admin.verifyHeading">Verify your staff email</h2>
+        <p data-i18n="admin.verifyInstructions">Send a verification link to the signed-in staff account, open it from your inbox, then check verification status here.</p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="button" data-admin-send-verification data-i18n="admin.sendVerification">Send verification email</button>
+          <button class="btn btn-secondary" type="button" data-admin-check-verification data-i18n="admin.checkVerification">I have verified my email</button>
+          <button class="btn btn-secondary" type="button" data-admin-verification-signout data-i18n="admin.signOut">Sign out</button>
+        </div>
+      </section>
+
+      <div class="admin-dashboard" data-admin-dashboard hidden>
+        <div class="admin-dashboard-heading">
+          <span data-i18n="admin.signedIn">Signed in as authorized staff.</span>
+          <button class="btn btn-secondary" type="button" data-admin-logout data-i18n="admin.signOut">Sign out</button>
+        </div>
+
+        <section class="contact-card admin-panel">
+          <h2 data-i18n="admin.content">Announcements, events and results</h2>
+          <p class="admin-privacy-note">Do not publish student-identifiable results or sensitive personal information.</p>
+          <form class="admin-form" data-admin-content-form>
+            <div class="form-grid">
+              <div>
+                <label for="update-type" data-i18n="admin.type">Content type</label>
+                <select class="field" id="update-type" name="type" required>
+                  <option value="announcement" data-i18n="admin.announcement">Announcement</option>
+                  <option value="event" data-i18n="admin.event">Event</option>
+                  <option value="result" data-i18n="admin.result">Result summary</option>
+                </select>
+              </div>
+              <div>
+                <label for="update-status" data-i18n="admin.status">Publication status</label>
+                <select class="field" id="update-status" name="status" required>
+                  <option value="draft" data-i18n="admin.draft">Draft</option>
+                  <option value="published" data-i18n="admin.published">Published</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="update-title" data-i18n="admin.titleField">Title</label>
+              <input class="field" id="update-title" name="title" type="text" maxlength="160" required />
+            </div>
+            <div>
+              <label for="update-body" data-i18n="admin.body">Details</label>
+              <textarea class="field" id="update-body" name="body" maxlength="4000" rows="5" required></textarea>
+            </div>
+            <div>
+              <label for="update-date" data-i18n="admin.date">Event or result date (optional)</label>
+              <input class="field" id="update-date" name="eventDate" type="date" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-i18n="admin.save">Save update</button>
+              <button class="btn btn-secondary" type="button" data-admin-cancel-edit hidden data-i18n="admin.cancelEdit">Cancel edit</button>
+            </div>
+          </form>
+          <div class="admin-record-list" data-admin-content-list></div>
+        </section>
+
+        <section class="contact-card admin-panel">
+          <h2 data-i18n="admin.alumni">Alumni registrations</h2>
+          <p>These contact details are private and visible only to authorized staff.</p>
+          <div class="admin-record-list" data-admin-alumni-list></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3 data-i18n="brand.name">M.N.M High School</h3>
+          <p data-i18n="footer.location">Jaya Nagar, Gangavathi, Karnataka 583227</p>
+          <p data-i18n="footer.classes">Classes: 8, 9 and 10</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.quick">Quick Links</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="footer.link.about">About Us</a></li>
+            <li><a href="alumni.html" data-i18n="nav.alumni">Alumni Connect</a></li>
+            <li><a href="contact.html" data-i18n="footer.link.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li>📞 +91 98765 43210</li>
+            <li>✉️ principal@mnmhighschool.edu.in</li>
+            <li data-i18n="footer.address.short">📍 Jaya Nagar, Gangavathi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 M.N.M High School. All rights reserved.</p>
+        <p data-i18n="footer.credit">© This site is developed and managed by Abhishek Arloor.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="firebase-admin.js"></script>
+  </body>
+</html>

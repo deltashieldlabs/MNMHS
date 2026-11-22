@@ -151,7 +151,7 @@ const translations = {
     'alumni.benefit.two': 'Hear about school events and reunions',
     'alumni.benefit.three': 'Share your experience with current students',
     'alumni.form.title': 'Join Alumni Connect',
-    'alumni.form.note': 'Complete the form and choose WhatsApp or email to send your details to the school.',
+    'alumni.form.note': 'Submit your details securely to the school. They will only be visible to authorized staff.',
     'alumni.form.year': 'Year of leaving school',
     'alumni.form.year.placeholder': 'e.g. 2012',
     'alumni.form.city': 'Current city',
@@ -160,9 +160,43 @@ const translations = {
     'alumni.form.profession.placeholder': 'Your profession',
     'alumni.form.message': 'A note to your school (optional)',
     'alumni.form.message.placeholder': 'Share a memory or how you would like to stay involved',
-    'alumni.form.hint': 'Your message opens in WhatsApp or your email app so you can review and send it.',
-    'alumni.form.whatsapp.ready': 'WhatsApp opened with your alumni details. Review the message and tap Send.',
-    'alumni.form.email.ready': 'Your email app is opening with your alumni details ready to send.'
+    'alumni.form.hint': 'Your details are private and will only be visible to authorized school staff.',
+    'alumni.form.consent': 'I agree that the school may store these details privately to contact me about alumni activities.',
+    'alumni.form.submit': 'Submit registration',
+    'alumni.form.setup': 'Online registration is not configured yet. Please contact the school directly.',
+    'alumni.form.success': 'Thank you. Your details were submitted for review.',
+    'alumni.form.error': 'We could not submit your registration. Please try again later.',
+    'updates.label': 'School Updates',
+    'updates.heading': 'Announcements, events and results',
+    'updates.loading': 'Loading school updates…',
+    'updates.empty': 'There are no published updates yet.',
+    'updates.error': 'School updates are temporarily unavailable.',
+    'admin.title': 'School Admin | M.N.M High School',
+    'admin.signedIn': 'Signed in as authorized staff.',
+    'admin.email': 'Staff email',
+    'admin.password': 'Password',
+    'admin.signIn': 'Sign in',
+    'admin.resetPassword': 'Reset password',
+    'admin.verifyAfterSignIn': 'Sign in first. If this account is not verified, verification options will appear next.',
+    'admin.signOut': 'Sign out',
+    'admin.verifyHeading': 'Verify your staff email',
+    'admin.verifyInstructions': 'Send a verification link to the signed-in staff account, open it from your inbox, then check verification status here.',
+    'admin.sendVerification': 'Send verification email',
+    'admin.checkVerification': 'I have verified my email',
+    'admin.alumni': 'Alumni registrations',
+    'admin.content': 'Announcements, events and results',
+    'admin.type': 'Content type',
+    'admin.announcement': 'Announcement',
+    'admin.event': 'Event',
+    'admin.result': 'Result summary',
+    'admin.titleField': 'Title',
+    'admin.body': 'Details',
+    'admin.date': 'Event or result date (optional)',
+    'admin.status': 'Publication status',
+    'admin.draft': 'Draft',
+    'admin.published': 'Published',
+    'admin.save': 'Save update',
+    'admin.cancelEdit': 'Cancel edit',
   },
   kn: {
     'topbar.location': '📍 ವಿದ್ಯಾಗಿರಿ, ಗಂಗಾವತಿ',
@@ -316,7 +350,7 @@ const translations = {
     'alumni.benefit.two': 'ಶಾಲಾ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಪುನರ್ಮಿಲನದ ಮಾಹಿತಿ ಪಡೆಯಿರಿ',
     'alumni.benefit.three': 'ಪ್ರಸ್ತುತ ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ',
     'alumni.form.title': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘಕ್ಕೆ ಸೇರಿ',
-    'alumni.form.note': 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಶಾಲೆಗೆ ಕಳುಹಿಸಲು ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿ WhatsApp ಅಥವಾ ಇಮೇಲ್ ಆಯ್ಕೆಮಾಡಿ.',
+    'alumni.form.note': 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಶಾಲೆಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಸಲ್ಲಿಸಿ. ಅವುಗಳನ್ನು ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿ ಮಾತ್ರ ನೋಡಬಹುದು.',
     'alumni.form.year': 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷ',
     'alumni.form.year.placeholder': 'ಉದಾ. 2012',
     'alumni.form.city': 'ಪ್ರಸ್ತುತ ನಗರ',
@@ -325,9 +359,43 @@ const translations = {
     'alumni.form.profession.placeholder': 'ನಿಮ್ಮ ವೃತ್ತಿ',
     'alumni.form.message': 'ಶಾಲೆಗೆ ಒಂದು ಸಂದೇಶ (ಐಚ್ಛಿಕ)',
     'alumni.form.message.placeholder': 'ಶಾಲೆಯ ನೆನಪು ಅಥವಾ ಸಂಪರ್ಕದಲ್ಲಿರಲು ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ',
-    'alumni.form.hint': 'ನಿಮ್ಮ ಸಂದೇಶ WhatsApp ಅಥವಾ ಇಮೇಲ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ; ಪರಿಶೀಲಿಸಿ ಕಳುಹಿಸಬಹುದು.',
-    'alumni.form.whatsapp.ready': 'ನಿಮ್ಮ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳೊಂದಿಗೆ WhatsApp ತೆರೆಯಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಿ ಕಳುಹಿಸಿ.',
-    'alumni.form.email.ready': 'ನಿಮ್ಮ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳೊಂದಿಗೆ ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯುತ್ತಿದೆ.'
+    'alumni.form.hint': 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಗೌಪ್ಯವಾಗಿ ಇರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅಧಿಕೃತ ಶಾಲಾ ಸಿಬ್ಬಂದಿ ಮಾತ್ರ ನೋಡಬಹುದು.',
+    'alumni.form.consent': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಕಾರ್ಯಕ್ರಮಗಳ ಕುರಿತು ಸಂಪರ್ಕಿಸಲು ಶಾಲೆಯು ನನ್ನ ವಿವರಗಳನ್ನು ಗೌಪ್ಯವಾಗಿ ಸಂಗ್ರಹಿಸಬಹುದು ಎಂದು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.',
+    'alumni.form.submit': 'ನೋಂದಣಿ ಸಲ್ಲಿಸಿ',
+    'alumni.form.setup': 'ಆನ್‌ಲೈನ್ ನೋಂದಣಿ ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಶಾಲೆಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.',
+    'alumni.form.success': 'ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.',
+    'alumni.form.error': 'ನಿಮ್ಮ ನೋಂದಣಿಯನ್ನು ಸಲ್ಲಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    'updates.label': 'ಶಾಲಾ ಮಾಹಿತಿ',
+    'updates.heading': 'ಪ್ರಕಟಣೆಗಳು, ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಫಲಿತಾಂಶಗಳು',
+    'updates.loading': 'ಶಾಲಾ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
+    'updates.empty': 'ಪ್ರಕಟಿತ ಮಾಹಿತಿ ಇನ್ನೂ ಇಲ್ಲ.',
+    'updates.error': 'ಶಾಲಾ ಮಾಹಿತಿ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.',
+    'admin.title': 'ಶಾಲಾ ನಿರ್ವಹಣೆ | ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ',
+    'admin.signedIn': 'ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿಯಾಗಿ ಪ್ರವೇಶಿಸಲಾಗಿದೆ.',
+    'admin.email': 'ಸಿಬ್ಬಂದಿ ಇಮೇಲ್',
+    'admin.password': 'ಪಾಸ್‌ವರ್ಡ್',
+    'admin.signIn': 'ಪ್ರವೇಶಿಸಿ',
+    'admin.resetPassword': 'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ',
+    'admin.verifyAfterSignIn': 'ಮೊದಲು ಪ್ರವೇಶಿಸಿ. ಈ ಖಾತೆಯ ಇಮೇಲ್ ಪರಿಶೀಲಿತವಾಗಿಲ್ಲದಿದ್ದರೆ, ಮುಂದಿನ ಪುಟದಲ್ಲಿ ಪರಿಶೀಲನಾ ಆಯ್ಕೆಗಳು ಕಾಣಿಸುತ್ತವೆ.',
+    'admin.signOut': 'ನಿರ್ಗಮಿಸಿ',
+    'admin.verifyHeading': 'ಸಿಬ್ಬಂದಿ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ',
+    'admin.verifyInstructions': 'ಪ್ರವೇಶಿಸಿದ ಸಿಬ್ಬಂದಿ ಖಾತೆಗೆ ಪರಿಶೀಲನಾ ಲಿಂಕ್ ಕಳುಹಿಸಿ, ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಅದನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ಇಲ್ಲಿ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    'admin.sendVerification': 'ಪರಿಶೀಲನಾ ಇಮೇಲ್ ಕಳುಹಿಸಿ',
+    'admin.checkVerification': 'ನನ್ನ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ',
+    'admin.alumni': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿಗಳು',
+    'admin.content': 'ಪ್ರಕಟಣೆಗಳು, ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಫಲಿತಾಂಶಗಳು',
+    'admin.type': 'ವಿಷಯದ ಪ್ರಕಾರ',
+    'admin.announcement': 'ಪ್ರಕಟಣೆ',
+    'admin.event': 'ಕಾರ್ಯಕ್ರಮ',
+    'admin.result': 'ಫಲಿತಾಂಶ ಸಾರಾಂಶ',
+    'admin.titleField': 'ಶೀರ್ಷಿಕೆ',
+    'admin.body': 'ವಿವರಗಳು',
+    'admin.date': 'ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಫಲಿತಾಂಶದ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)',
+    'admin.status': 'ಪ್ರಕಟಣೆಯ ಸ್ಥಿತಿ',
+    'admin.draft': 'ಕರಡು',
+    'admin.published': 'ಪ್ರಕಟಿಸಲಾಗಿದೆ',
+    'admin.save': 'ಮಾಹಿತಿ ಉಳಿಸಿ',
+    'admin.cancelEdit': 'ತಿದ್ದುಪಡಿ ರದ್ದುಮಾಡಿ',
   }
 };
 
@@ -497,10 +565,18 @@ document.querySelectorAll('.enquiry-form').forEach((enquiryForm) => {
   enquiryForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
+    if (enquiryForm.dataset.formType === 'alumni') {
+      if (!enquiryForm.dataset.firebaseReady) {
+        const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
+        const status = enquiryForm.querySelector('.form-status');
+        if (status) status.textContent = translations[language]['alumni.form.setup'];
+      }
+      return;
+    }
+
     const formData = new FormData(enquiryForm);
     const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
     const method = event.submitter?.value || 'whatsapp';
-    const isAlumniForm = enquiryForm.dataset.formType === 'alumni';
     const values = {
       name: String(formData.get('name') || '').trim(),
       phone: String(formData.get('phone') || '').trim(),
@@ -511,36 +587,6 @@ document.querySelectorAll('.enquiry-form').forEach((enquiryForm) => {
       profession: String(formData.get('profession') || '').trim(),
       message: String(formData.get('message') || '').trim()
     };
-    if (isAlumniForm) {
-      const alumniLabels = language === 'kn'
-        ? { greeting: 'ನಮಸ್ಕಾರ, ಎಂ.ಎನ್.ಎಂ. ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘಕ್ಕೆ ಸೇರಲು ಬಯಸುತ್ತೇನೆ.', name: 'ಹೆಸರು', year: 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷ', phone: 'ದೂರವಾಣಿ', email: 'ಇಮೇಲ್', city: 'ನಗರ', profession: 'ವೃತ್ತಿ', message: 'ಸಂದೇಶ' }
-        : { greeting: 'Hello, I would like to join M.N.M High School Alumni Connect.', name: 'Name', year: 'Year of leaving school', phone: 'Phone', email: 'Email', city: 'Current city', profession: 'Profession', message: 'Note' };
-      const alumniMessage = [
-        alumniLabels.greeting,
-        `${alumniLabels.name}: ${values.name}`,
-        `${alumniLabels.year}: ${values.year}`,
-        `${alumniLabels.phone}: ${values.phone}`,
-        values.email ? `${alumniLabels.email}: ${values.email}` : '',
-        values.city ? `${alumniLabels.city}: ${values.city}` : '',
-        values.profession ? `${alumniLabels.profession}: ${values.profession}` : '',
-        values.message ? `${alumniLabels.message}: ${values.message}` : ''
-      ].filter(Boolean).join('\n');
-      const alumniStatus = enquiryForm.querySelector('.form-status');
-
-      if (method === 'email') {
-        const subject = language === 'kn' ? 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘದ ಸದಸ್ಯತ್ವ' : 'Alumni Connect registration';
-        const mailto = `mailto:principal@mnmhighschool.edu.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(alumniMessage)}`;
-        if (alumniStatus) alumniStatus.textContent = translations[language]['alumni.form.email.ready'];
-        window.location.href = mailto;
-        return;
-      }
-
-      const alumniWhatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(alumniMessage)}`;
-      window.open(alumniWhatsappUrl, '_blank', 'noopener,noreferrer');
-      if (alumniStatus) alumniStatus.textContent = translations[language]['alumni.form.whatsapp.ready'];
-      return;
-    }
-
     const fieldLabels = language === 'kn'
       ? { greeting: 'ನಮಸ್ಕಾರ, ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ.', name: 'ಹೆಸರು', phone: 'ದೂರವಾಣಿ', email: 'ಇಮೇಲ್', className: 'ಪ್ರವೇಶ ಬಯಸುವ ತರಗತಿ', message: 'ವಿಚಾರಣೆ' }
       : { greeting: 'Hello, M.N.M High School.', name: 'Name', phone: 'Phone', email: 'Email', className: 'Class interested in', message: 'Enquiry' };
