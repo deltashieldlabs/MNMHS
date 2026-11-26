@@ -2,6 +2,40 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function validResultAttachment(attachment) {
+      return attachment is map
+        && attachment.keys().hasOnly(['key', 'name', 'size', 'contentType'])
+        && attachment.keys().hasAll(['key', 'name', 'size', 'contentType'])
+        && attachment.key is string
+        && attachment.key.matches('results/[0-9a-f-]{36}')
+        && attachment.name is string
+        && attachment.name.size() > 0
+        && attachment.name.size() <= 180
+        && attachment.size is int
+        && attachment.size > 0
+        && attachment.size <= 5242880
+        && attachment.contentType in [
+          'application/pdf',
+          'application/vnd.ms-excel',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        ];
+    }
+
+    function validResultAttachments(attachments) {
+      return attachments is list
+        && attachments.size() <= 10
+        && (attachments.size() < 1 || validResultAttachment(attachments[0]))
+        && (attachments.size() < 2 || validResultAttachment(attachments[1]))
+        && (attachments.size() < 3 || validResultAttachment(attachments[2]))
+        && (attachments.size() < 4 || validResultAttachment(attachments[3]))
+        && (attachments.size() < 5 || validResultAttachment(attachments[4]))
+        && (attachments.size() < 6 || validResultAttachment(attachments[5]))
+        && (attachments.size() < 7 || validResultAttachment(attachments[6]))
+        && (attachments.size() < 8 || validResultAttachment(attachments[7]))
+        && (attachments.size() < 9 || validResultAttachment(attachments[8]))
+        && (attachments.size() < 10 || validResultAttachment(attachments[9]));
+    }
+
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
@@ -40,8 +74,8 @@ service cloud.firestore {
         && request.resource.data.schoolLeavingYear >= 1950
         && request.resource.data.schoolLeavingYear <= 2099
         && request.resource.data.phone is string
-        && request.resource.data.phone.size() >= 7
-        && request.resource.data.phone.size() <= 24
+        && request.resource.data.phone.size() == 10
+        && request.resource.data.phone.matches('^[0-9]{10}$')
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 254
         && request.resource.data.city is string
@@ -61,7 +95,10 @@ service cloud.firestore {
       allow read: if isAdmin() || resource.data.status == 'published';
       allow create: if isAdmin()
         && request.resource.data.keys().hasOnly([
-          'type', 'title', 'body', 'eventDate', 'status', 'authorEmail', 'createdAt', 'updatedAt'
+          'type', 'title', 'body', 'eventDate', 'attachments', 'status', 'authorEmail', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'type', 'title', 'body', 'eventDate', 'attachments', 'status', 'authorEmail', 'createdAt', 'updatedAt'
         ])
         && request.resource.data.type in ['announcement', 'event', 'result']
         && request.resource.data.title is string
@@ -72,6 +109,8 @@ service cloud.firestore {
         && request.resource.data.body.size() <= 4000
         && request.resource.data.eventDate is string
         && request.resource.data.eventDate.size() <= 10
+        && validResultAttachments(request.resource.data.attachments)
+        && (request.resource.data.type == 'result' || request.resource.data.attachments.size() == 0)
         && request.resource.data.status in ['draft', 'published']
         && request.resource.data.authorEmail == request.auth.token.email
         && request.resource.data.createdAt == request.time
@@ -79,7 +118,10 @@ service cloud.firestore {
 
       allow update: if isAdmin()
         && request.resource.data.keys().hasOnly([
-          'type', 'title', 'body', 'eventDate', 'status', 'authorEmail', 'createdAt', 'updatedAt'
+          'type', 'title', 'body', 'eventDate', 'attachments', 'status', 'authorEmail', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'type', 'title', 'body', 'eventDate', 'attachments', 'status', 'authorEmail', 'createdAt', 'updatedAt'
         ])
         && request.resource.data.type in ['announcement', 'event', 'result']
         && request.resource.data.title is string
@@ -90,6 +132,8 @@ service cloud.firestore {
         && request.resource.data.body.size() <= 4000
         && request.resource.data.eventDate is string
         && request.resource.data.eventDate.size() <= 10
+        && validResultAttachments(request.resource.data.attachments)
+        && (request.resource.data.type == 'result' || request.resource.data.attachments.size() == 0)
         && request.resource.data.status in ['draft', 'published']
         && request.resource.data.authorEmail == request.auth.token.email
         && request.resource.data.createdAt == resource.data.createdAt

@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=admin-toast" />
   </head>
   <body class="admin-page">
     <nav class="navbar">
@@ -40,6 +40,7 @@
             <a href="facilities.html" data-i18n="nav.facilities">Facilities</a>
             <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
             <a href="contact.html" data-i18n="nav.contact">Contact</a>
+            <a href="updates.html" data-i18n="nav.updates">Announcements</a>
             <a href="alumni.html" data-i18n="nav.alumni">Alumni Connect</a>
             <a class="nav-enquire-mobile" href="contact.html" data-i18n="nav.enquire">Enquire</a>
           </div>
@@ -54,7 +55,7 @@
     </nav>
 
     <main class="admin-shell">
-      <p class="form-status admin-status" data-admin-status role="status" aria-live="polite" hidden></p>
+      <p class="alumni-toast admin-toast" data-admin-status role="status" aria-live="polite" aria-atomic="true" hidden></p>
 
       <section class="contact-card admin-panel" data-admin-login hidden>
         <h2 data-i18n="admin.signIn">Sign in</h2>
@@ -94,7 +95,7 @@
         <section class="contact-card admin-panel">
           <h2 data-i18n="admin.content">Announcements, events and results</h2>
           <p class="admin-privacy-note">Do not publish student-identifiable results or sensitive personal information.</p>
-          <form class="admin-form" data-admin-content-form>
+          <form class="admin-form" data-admin-content-form novalidate>
             <div class="form-grid">
               <div>
                 <label for="update-type" data-i18n="admin.type">Content type</label>
@@ -115,6 +116,12 @@
             <div>
               <label for="update-title" data-i18n="admin.titleField">Title</label>
               <input class="field" id="update-title" name="title" type="text" maxlength="160" required />
+            </div>
+            <div data-result-files-field hidden>
+              <label for="update-result-files" data-i18n="admin.resultFiles">Upload PDF or Excel files</label>
+              <input class="field" id="update-result-files" name="resultFiles" type="file" accept=".pdf,.xls,.xlsx,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple />
+              <small data-i18n="admin.resultFilesHint">Up to 10 files per result, 5 MB maximum per file.</small>
+              <ul class="admin-result-files" data-result-files-list aria-live="polite"></ul>
             </div>
             <div>
               <label for="update-body" data-i18n="admin.body">Details</label>
@@ -171,7 +178,7 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
-    <script type="module" src="firebase-admin.js"></script>
+    <script src="script.js?v=result-file-uploads"></script>
+    <script type="module" src="firebase-admin.js?v=admin-toast-validation"></script>
   </body>
 </html>

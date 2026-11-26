@@ -16,6 +16,7 @@ const translations = {
     'nav.gallery': 'Gallery',
     'nav.contact': 'Contact',
     'nav.alumni': 'Alumni Connect',
+    'nav.updates': 'Announcements',
     'nav.enquire': 'Enquire',
     'hero.badge': 'Karnataka State Board • Kannada Medium',
     'hero.title': 'Learning with values, discipline and excellence.',
@@ -144,6 +145,7 @@ const translations = {
     'alumni.documentTitle': 'Alumni Connect | M.N.M High School',
     'alumni.heading': 'Once a student, always part of the M.N.M. family.',
     'alumni.intro': 'Reconnect with your school, meet fellow alumni, share your journey and help inspire the next generation.',
+    'alumni.joinButton': 'Join our Alumni',
     'alumni.welcome.label': 'Stay Connected',
     'alumni.welcome.title': 'Your school story continues here.',
     'alumni.welcome.text': 'Join the alumni directory to stay in touch with M.N.M High School and fellow graduates. Share your details below to express your interest in connecting.',
@@ -152,6 +154,9 @@ const translations = {
     'alumni.benefit.three': 'Share your experience with current students',
     'alumni.form.title': 'Join Alumni Connect',
     'alumni.form.note': 'Submit your details securely to the school. They will only be visible to authorized staff.',
+    'alumni.form.phone.placeholder': '10-digit phone number',
+    'alumni.form.phone.title': 'Enter exactly 10 digits.',
+    'alumni.form.email': 'Email Address (optional)',
     'alumni.form.year': 'Year of leaving school',
     'alumni.form.year.placeholder': 'e.g. 2012',
     'alumni.form.city': 'Current city',
@@ -171,6 +176,10 @@ const translations = {
     'updates.loading': 'Loading school updates…',
     'updates.empty': 'There are no published updates yet.',
     'updates.error': 'School updates are temporarily unavailable.',
+    'updates.documentTitle': 'School Updates | M.N.M High School',
+    'updates.pageHeading': 'News and announcements from our school',
+    'updates.pageIntro': 'Keep up with school announcements, upcoming events and published results.',
+    'updates.viewAll': 'View all updates',
     'admin.title': 'School Admin | M.N.M High School',
     'admin.signedIn': 'Signed in as authorized staff.',
     'admin.email': 'Staff email',
@@ -190,6 +199,8 @@ const translations = {
     'admin.event': 'Event',
     'admin.result': 'Result summary',
     'admin.titleField': 'Title',
+    'admin.resultFiles': 'Upload PDF or Excel files',
+    'admin.resultFilesHint': 'Up to 10 files per result, 5 MB maximum per file.',
     'admin.body': 'Details',
     'admin.date': 'Event or result date (optional)',
     'admin.status': 'Publication status',
@@ -215,6 +226,7 @@ const translations = {
     'nav.gallery': 'ಗ್ಯಾಲರಿ',
     'nav.contact': 'ಸಂಪರ್ಕ',
     'nav.alumni': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘ',
+    'nav.updates': 'ಪ್ರಕಟಣೆಗಳು',
     'nav.enquire': 'ವಿಚಾರಿಸಿ',
     'hero.badge': 'ಕರ್ನಾಟಕ ರಾಜ್ಯ ಮಂಡಳಿ • ಕನ್ನಡ ಮಾಧ್ಯಮ',
     'hero.title': 'ಮೌಲ್ಯ, ಶಿಸ್ತು ಮತ್ತು ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣದೊಂದಿಗೆ ಮುನ್ನಡೆಯೋಣ.',
@@ -343,6 +355,7 @@ const translations = {
     'alumni.documentTitle': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘ | ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ',
     'alumni.heading': 'ಒಮ್ಮೆ ವಿದ್ಯಾರ್ಥಿಯಾದವರು, ಸದಾ ಎಂ.ಎನ್.ಎಂ. ಕುಟುಂಬದ ಭಾಗವೇ ಆಗಿರುತ್ತಾರೆ.',
     'alumni.intro': 'ನಿಮ್ಮ ಶಾಲೆಯೊಂದಿಗೆ ಮತ್ತೆ ಸಂಪರ್ಕ ಬೆಳೆಸಿ, ಸಹಪಾಠಿಗಳನ್ನು ಭೇಟಿ ಮಾಡಿ, ನಿಮ್ಮ ಅನುಭವ ಹಂಚಿಕೊಂಡು ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಪ್ರೇರಣೆ ನೀಡಿ.',
+    'alumni.joinButton': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಬಳಗಕ್ಕೆ ಸೇರಿ',
     'alumni.welcome.label': 'ಸಂಪರ್ಕದಲ್ಲಿರಿ',
     'alumni.welcome.title': 'ನಿಮ್ಮ ಶಾಲೆಯ ನೆನಪುಗಳ ಪಯಣ ಮುಂದುವರಿಯಲಿ.',
     'alumni.welcome.text': 'ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ ಮತ್ತು ಸಹಪಾಠಿಗಳೊಂದಿಗೆ ಸಂಪರ್ಕದಲ್ಲಿರಲು ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಬಳಗಕ್ಕೆ ಸೇರಿ. ಸಂಪರ್ಕಿಸಲು ಆಸಕ್ತಿ ತಿಳಿಸಲು ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.',
@@ -351,6 +364,9 @@ const translations = {
     'alumni.benefit.three': 'ಪ್ರಸ್ತುತ ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ',
     'alumni.form.title': 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘಕ್ಕೆ ಸೇರಿ',
     'alumni.form.note': 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಶಾಲೆಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಸಲ್ಲಿಸಿ. ಅವುಗಳನ್ನು ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿ ಮಾತ್ರ ನೋಡಬಹುದು.',
+    'alumni.form.phone.placeholder': '10 ಅಂಕಿಗಳ ದೂರವಾಣಿ ಸಂಖ್ಯೆ',
+    'alumni.form.phone.title': 'ನಿಖರವಾಗಿ 10 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ.',
+    'alumni.form.email': 'ಇಮೇಲ್ (ಐಚ್ಛಿಕ)',
     'alumni.form.year': 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷ',
     'alumni.form.year.placeholder': 'ಉದಾ. 2012',
     'alumni.form.city': 'ಪ್ರಸ್ತುತ ನಗರ',
@@ -370,6 +386,10 @@ const translations = {
     'updates.loading': 'ಶಾಲಾ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
     'updates.empty': 'ಪ್ರಕಟಿತ ಮಾಹಿತಿ ಇನ್ನೂ ಇಲ್ಲ.',
     'updates.error': 'ಶಾಲಾ ಮಾಹಿತಿ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.',
+    'updates.documentTitle': 'ಶಾಲಾ ಮಾಹಿತಿ | ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ',
+    'updates.pageHeading': 'ನಮ್ಮ ಶಾಲೆಯ ಪ್ರಕಟಣೆಗಳು ಮತ್ತು ಸುದ್ದಿಗಳು',
+    'updates.pageIntro': 'ಶಾಲಾ ಪ್ರಕಟಣೆಗಳು, ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಪ್ರಕಟಿತ ಫಲಿತಾಂಶಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.',
+    'updates.viewAll': 'ಎಲ್ಲಾ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಿ',
     'admin.title': 'ಶಾಲಾ ನಿರ್ವಹಣೆ | ಎಂ.ಎನ್.ಎಂ. ಪ್ರೌಢಶಾಲೆ',
     'admin.signedIn': 'ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿಯಾಗಿ ಪ್ರವೇಶಿಸಲಾಗಿದೆ.',
     'admin.email': 'ಸಿಬ್ಬಂದಿ ಇಮೇಲ್',
@@ -389,6 +409,8 @@ const translations = {
     'admin.event': 'ಕಾರ್ಯಕ್ರಮ',
     'admin.result': 'ಫಲಿತಾಂಶ ಸಾರಾಂಶ',
     'admin.titleField': 'ಶೀರ್ಷಿಕೆ',
+    'admin.resultFiles': 'PDF ಅಥವಾ Excel ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
+    'admin.resultFilesHint': 'ಒಂದು ಫಲಿತಾಂಶಕ್ಕೆ ಗರಿಷ್ಠ 10 ಫೈಲ್‌ಗಳು; ಪ್ರತಿ ಫೈಲ್ ಗರಿಷ್ಠ 5 MB.',
     'admin.body': 'ವಿವರಗಳು',
     'admin.date': 'ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಫಲಿತಾಂಶದ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)',
     'admin.status': 'ಪ್ರಕಟಣೆಯ ಸ್ಥಿತಿ',
@@ -539,6 +561,7 @@ if (langToggle) {
 applyLanguage(defaultLang);
 
 const enquiryDialog = document.querySelector('#enquiry-modal');
+const alumniDialog = document.querySelector('#alumni-registration');
 
 document.querySelectorAll('[data-enquiry-open]').forEach((trigger) => {
   trigger.addEventListener('click', (event) => {
@@ -561,6 +584,27 @@ if (enquiryDialog) {
   });
 }
 
+document.querySelectorAll('[data-alumni-form-open]').forEach((trigger) => {
+  trigger.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (alumniDialog && !alumniDialog.open) {
+      alumniDialog.showModal();
+    }
+  });
+});
+
+if (alumniDialog) {
+  alumniDialog.querySelectorAll('[data-alumni-form-close]').forEach((button) => {
+    button.addEventListener('click', () => alumniDialog.close());
+  });
+
+  alumniDialog.addEventListener('click', (event) => {
+    if (event.target === alumniDialog) {
+      alumniDialog.close();
+    }
+  });
+}
+
 document.querySelectorAll('.enquiry-form').forEach((enquiryForm) => {
   enquiryForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -568,8 +612,19 @@ document.querySelectorAll('.enquiry-form').forEach((enquiryForm) => {
     if (enquiryForm.dataset.formType === 'alumni') {
       if (!enquiryForm.dataset.firebaseReady) {
         const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
-        const status = enquiryForm.querySelector('.form-status');
-        if (status) status.textContent = translations[language]['alumni.form.setup'];
+        const toast = enquiryForm.querySelector('[data-alumni-toast]');
+        if (toast) {
+          toast.textContent = translations[language]['alumni.form.setup'];
+          toast.hidden = false;
+          toast.setAttribute('role', 'alert');
+          toast.setAttribute('aria-live', 'assertive');
+          toast.classList.remove('is-success');
+          toast.classList.add('is-error');
+          window.clearTimeout(enquiryForm.alumniToastTimeout);
+          enquiryForm.alumniToastTimeout = window.setTimeout(() => {
+            toast.hidden = true;
+          }, 6000);
+        }
       }
       return;
     }

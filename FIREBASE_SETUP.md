@@ -16,20 +16,30 @@ If a Firebase quota is reached on Spark, requests can stop until quota resets. T
 ## 2. Configure access rules and staff email
 
 1. The admin email allowlist in `firestore.rules` is set to `deltashieldlabs@gmail.com`. Create the Firebase Authentication staff account with this exact email address and verify it using the link sent to its inbox through `/admin.html`.
-2. Publish the contents of `firestore.rules` in Firebase Console → Firestore Database → Rules.
+2. Publish the contents of `firestore.rules` in Firebase Console → Firestore Database → Rules. Republish these rules after deploying code changes that update the stored fields.
 3. Do not change the alumni submission read rule to public. Alumni data includes private contact details and is visible only to the configured administrator.
 
 The public site may submit alumni registration records. Each record requires explicit consent and is stored with `pending` status. The public website can read only published site updates. Consider configuring and enforcing Firebase App Check before launch to reduce automated public submissions; review its current provider limits and keep the project on Spark.
 
-## 3. Keep deploying the UI on Netlify
+Admins can publish announcements, events and result summaries from `/admin.html`; these are showcased on `/updates.html`, with the latest three also previewed on the homepage. Result summaries accept up to 10 PDF, XLS, or XLSX files, with a 5 MB maximum per file. These are application-level limits for each result, not a statement of Netlify's account-wide storage or bandwidth quota. Files are stored in Netlify Blobs, not Firebase Storage, so Firebase can remain on Spark. Review [Netlify pricing and usage limits](https://www.netlify.com/pricing/) before publishing files; storage and downloads consume Netlify plan resources. Public result files are available to anyone who can access the published result. Keep student-identifying or otherwise private information out of them.
 
-The website UI can stay on Netlify; Firebase is only the database and authentication backend. No server migration is needed.
+## 3. Configure Netlify Functions and Blobs
 
-1. Add `firebase-config.js` to the site repository with the Firebase Web App values. These browser config values are public; do not put a service-account key or private credentials in the repository.
-2. Deploy the normal static site to Netlify as you do today. The pages use JavaScript modules, so test through the deployed HTTPS URL rather than opening an HTML file with `file://`.
-3. In Firebase Console → Authentication → Settings → Authorized domains, add `localhost` for local testing if it is not already listed. Also add the exact Netlify hostname, for example `your-site-name.netlify.app`, and your custom domain if the site uses one.
-4. Open `https://your-site-name.netlify.app/admin.html` and sign in with the verified staff account. If the password is unknown, enter the account email and use **Reset password**; Firebase sends a reset link only when that account exists.
+The site remains static, with one Netlify Function handling protected uploads/deletes and public downloads. Netlify Blobs stores the files; no service-account key or Firebase Storage is needed.
 
-The admin panel and alumni database require no Netlify Functions. Firestore security rules protect the data independently of the hosting provider. After the Firebase project is configured, admins can use the panel to review alumni registrations and create, edit, publish, unpublish, or delete announcements, events, and results.
+1. Keep `netlify.toml` and `package.json` in the site repository. Netlify uses them to deploy the static pages and package the function.
+2. In Netlify site settings, add these environment variables for Functions, then redeploy:
+   - `FIREBASE_WEB_API_KEY`: the Firebase Web app `apiKey` already used in `firebase-config.js`.
+   - `FIREBASE_PROJECT_ID`: the Firebase Web app `projectId`.
+   These identify the Firebase project and let the function verify Firebase ID tokens. Do not configure a service-account credential.
+3. Keep the Firebase project on Spark. Add the deployed HTTPS website hostname under Firebase Console → Authentication → Settings → Authorized domains. Add `localhost` there only if testing the browser locally.
+4. Deploy the site to Netlify and open `/admin.html` on the deployed HTTPS site. Sign in with the verified staff account; result-file upload needs the Netlify Function and will not work through a basic static-file server.
+5. To test locally with Netlify CLI, install the project dependencies with `npm install`, set the two variables in an untracked local `.env` file, then run `npx netlify dev`. Never commit `.env`.
+
+## 4. Publish Firestore rules and use the admin panel
+
+Publish the updated `firestore.rules` in Firebase Console → Firestore Database → Rules. The rules now require bounded attachment metadata for result records; old result links can be replaced by editing the record and uploading files. Firestore security rules protect the data independently of the hosting provider.
+
+Admins can review alumni registrations and create, edit, publish, unpublish, or delete announcements, events, and results. The function only serves a file when its result record is currently published and lists that file.
 
 For privacy, do not publish student-identifiable results or sensitive alumni details. Publish only result summaries approved by the school.

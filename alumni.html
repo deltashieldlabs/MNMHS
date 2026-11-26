@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=alumni-popup-compact-v2" />
   </head>
   <body>
     <nav class="navbar">
@@ -31,6 +31,7 @@
             <a href="facilities.html" data-i18n="nav.facilities">Facilities</a>
             <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
             <a href="contact.html" data-i18n="nav.contact">Contact</a>
+            <a href="updates.html" data-i18n="nav.updates">Announcements</a>
             <a href="alumni.html" data-i18n="nav.alumni">Alumni Connect</a>
             <a class="nav-enquire-mobile" href="#enquiry-modal" data-enquiry-open aria-haspopup="dialog" data-i18n="nav.enquire">Enquire</a>
           </div>
@@ -47,6 +48,7 @@
             <span class="eyebrow eyebrow-secondary" data-i18n="alumni.label">Alumni Connect</span>
             <h1 data-i18n="alumni.heading">Once a student, always part of M.N.M.</h1>
             <p data-i18n="alumni.intro">Reconnect with your school, meet fellow alumni, share your journey and help inspire the next generation.</p>
+            <a class="btn btn-primary alumni-join-cta" href="#alumni-registration" data-alumni-form-open aria-haspopup="dialog" data-i18n="alumni.joinButton">Join our Alumni</a>
           </div>
           <div class="page-hero-panel">
             <img src="https://images.pexels.com/photos/40377997/pexels-photo-40377997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Former classmates reconnecting at a school gathering" />
@@ -66,57 +68,62 @@
               <div><span aria-hidden="true">03</span><p data-i18n="alumni.benefit.three">Share your experience with current students</p></div>
             </div>
           </div>
-
-          <div class="contact-card alumni-form-card">
-            <h2 data-i18n="alumni.form.title">Join Alumni Connect</h2>
-            <p data-i18n="alumni.form.note">Submit your details securely to the school. They will only be visible to authorized staff.</p>
-            <form class="enquiry-form alumni-form" data-form-type="alumni">
-              <div class="form-grid">
-                <div>
-                  <label for="alumni-name" data-i18n="contact.form.name">Full Name</label>
-                  <input class="field" id="alumni-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name" data-i18n-placeholder="contact.form.name.placeholder" required />
-                </div>
-                <div>
-                  <label for="alumni-year" data-i18n="alumni.form.year">Year of leaving school</label>
-                  <input class="field" id="alumni-year" name="year" type="number" min="1950" max="2099" placeholder="e.g. 2012" data-i18n-placeholder="alumni.form.year.placeholder" required />
-                </div>
-              </div>
-              <div class="form-grid">
-                <div>
-                  <label for="alumni-phone" data-i18n="contact.form.phone">Phone Number</label>
-                  <input class="field" id="alumni-phone" name="phone" type="tel" minlength="7" maxlength="24" autocomplete="tel" placeholder="Your phone number" data-i18n-placeholder="contact.form.phone.placeholder" required />
-                </div>
-                <div>
-                  <label for="alumni-email" data-i18n="contact.form.email">Email Address</label>
-                  <input class="field" id="alumni-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" data-i18n-placeholder="contact.form.email.placeholder" />
-                </div>
-              </div>
-              <div class="form-grid">
-                <div>
-                  <label for="alumni-city" data-i18n="alumni.form.city">Current city</label>
-                  <input class="field" id="alumni-city" name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="City you live in" data-i18n-placeholder="alumni.form.city.placeholder" />
-                </div>
-                <div>
-                  <label for="alumni-profession" data-i18n="alumni.form.profession">Profession (optional)</label>
-                  <input class="field" id="alumni-profession" name="profession" type="text" maxlength="100" placeholder="Your profession" data-i18n-placeholder="alumni.form.profession.placeholder" />
-                </div>
-              </div>
-              <div>
-                <label for="alumni-message" data-i18n="alumni.form.message">A note to your school (optional)</label>
-                <textarea id="alumni-message" name="message" maxlength="1000" placeholder="Share a memory or how you would like to stay involved" data-i18n-placeholder="alumni.form.message.placeholder"></textarea>
-              </div>
-              <label class="consent-field">
-                <input name="consent" type="checkbox" required />
-                <span data-i18n="alumni.form.consent">I agree that the school may store these details privately to contact me about alumni activities.</span>
-              </label>
-              <div class="form-actions">
-                <button class="btn btn-primary submit-btn" type="submit" data-i18n="alumni.form.submit">Submit registration</button>
-              </div>
-              <p class="form-status" role="status" aria-live="polite" data-i18n="alumni.form.hint">Your details are private and will only be visible to authorized school staff.</p>
-            </form>
-          </div>
         </div>
       </section>
+
+      <dialog class="enquiry-dialog alumni-registration-dialog" id="alumni-registration" aria-labelledby="alumni-registration-title">
+        <div class="enquiry-modal-header">
+          <div>
+            <h2 id="alumni-registration-title" data-i18n="alumni.form.title">Join Alumni Connect</h2>
+          </div>
+          <button class="enquiry-modal-close" type="button" data-alumni-form-close aria-label="Close alumni registration">×</button>
+        </div>
+        <form class="enquiry-form enquiry-modal-form alumni-form" data-form-type="alumni">
+          <div class="form-grid">
+            <div>
+              <label for="alumni-name" data-i18n="contact.form.name">Full Name</label>
+              <input class="field" id="alumni-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name" data-i18n-placeholder="contact.form.name.placeholder" required />
+            </div>
+            <div>
+              <label for="alumni-year" data-i18n="alumni.form.year">Year of leaving school</label>
+              <input class="field" id="alumni-year" name="year" type="number" min="1950" max="2099" placeholder="e.g. 2012" data-i18n-placeholder="alumni.form.year.placeholder" required />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="alumni-phone" data-i18n="contact.form.phone">Phone Number</label>
+              <input class="field" id="alumni-phone" name="phone" type="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="[0-9]{10}" autocomplete="tel" placeholder="10-digit phone number" data-i18n-placeholder="alumni.form.phone.placeholder" data-i18n-title="alumni.form.phone.title" required />
+            </div>
+            <div>
+              <label for="alumni-email" data-i18n="alumni.form.email">Email Address (optional)</label>
+              <input class="field" id="alumni-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" data-i18n-placeholder="contact.form.email.placeholder" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="alumni-city" data-i18n="alumni.form.city">Current city</label>
+              <input class="field" id="alumni-city" name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="City you live in" data-i18n-placeholder="alumni.form.city.placeholder" />
+            </div>
+            <div>
+              <label for="alumni-profession" data-i18n="alumni.form.profession">Profession (optional)</label>
+              <input class="field" id="alumni-profession" name="profession" type="text" maxlength="100" placeholder="Your profession" data-i18n-placeholder="alumni.form.profession.placeholder" />
+            </div>
+          </div>
+          <div>
+            <label for="alumni-message" data-i18n="alumni.form.message">A note to your school (optional)</label>
+            <textarea id="alumni-message" name="message" maxlength="1000" placeholder="Share a memory or how you would like to stay involved" data-i18n-placeholder="alumni.form.message.placeholder"></textarea>
+          </div>
+          <label class="consent-field">
+            <input name="consent" type="checkbox" required />
+            <span data-i18n="alumni.form.consent">I agree that the school may store these details privately to contact me about alumni activities.</span>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary submit-btn" type="submit" data-i18n="alumni.form.submit">Submit registration</button>
+          </div>
+          <p class="alumni-toast" data-alumni-toast role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          <p class="form-status" role="status" aria-live="polite" data-i18n="alumni.form.hint">Your details are private and will only be visible to authorized school staff.</p>
+        </form>
+      </dialog>
     </main>
 
     <footer class="footer">
@@ -131,6 +138,7 @@
           <ul>
             <li><a href="index.html" data-i18n="nav.home">Home</a></li>
             <li><a href="about.html" data-i18n="footer.link.about">About Us</a></li>
+            <li><a href="updates.html" data-i18n="nav.updates">Announcements</a></li>
             <li><a href="alumni.html" data-i18n="nav.alumni">Alumni Connect</a></li>
             <li><a href="contact.html" data-i18n="footer.link.contact">Contact</a></li>
           </ul>
@@ -155,7 +163,7 @@
     </dialog>
 
     <a class="floating-whatsapp" href="https://wa.me/919876543210?text=Hello%20M.N.M%20High%20School%2C%20I%20would%20like%20to%20reconnect%20as%20an%20alumnus." data-whatsapp-en="https://wa.me/919876543210?text=Hello%20M.N.M%20High%20School%2C%20I%20would%20like%20to%20reconnect%20as%20an%20alumnus." data-whatsapp-kn="https://wa.me/919876543210?text=%E0%B2%A8%E0%B2%AE%E0%B2%B8%E0%B3%8D%E0%B2%95%E0%B2%BE%E0%B2%B0%2C%20%E0%B2%8E%E0%B2%82.%E0%B2%8E%E0%B2%A8%E0%B3%8D.%E0%B2%8E%E0%B2%82.%20%E0%B2%B9%E0%B2%B3%E0%B3%86%E0%B2%AF%20%E0%B2%B5%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%AF%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%A5%E0%B2%BF%E0%B2%97%E0%B2%B3%20%E0%B2%B8%E0%B2%82%E0%B2%98%E0%B2%95%E0%B3%8D%E0%B2%95%E0%B3%86%20%E0%B2%B8%E0%B3%87%E0%B2%B0%E0%B2%B2%E0%B3%81%20%E0%B2%AC%E0%B2%AF%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%A6%E0%B3%87%E0%B2%A8%E0%B3%86." target="_blank" rel="noreferrer" aria-label="WhatsApp contact" data-i18n="contact.floating.whatsapp">WhatsApp</a>
-    <script src="script.js"></script>
-    <script type="module" src="firebase-alumni.js"></script>
+    <script src="script.js?v=alumni-registration-dialog"></script>
+    <script type="module" src="firebase-alumni.js?v=alumni-phone-10-digits"></script>
   </body>
 </html>

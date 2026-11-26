@@ -9,6 +9,7 @@ import {
   addDoc,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDocs,
   serverTimestamp,
@@ -31,11 +32,16 @@ const checkVerificationButton = document.querySelector('[data-admin-check-verifi
 const verificationSignoutButton = document.querySelector('[data-admin-verification-signout]');
 const cancelEditButton = document.querySelector('[data-admin-cancel-edit]');
 const saveButton = contentForm.querySelector('[type="submit"]');
+const resultFilesField = contentForm.querySelector('[data-result-files-field]');
+const resultFilesInput = contentForm.elements.resultFiles;
+const resultFilesList = contentForm.querySelector('[data-result-files-list]');
+const maxResultFiles = 10;
+const maxResultFileSize = 5 * 1024 * 1024;
 const copy = {
   en: {
     setup: 'Firebase is not configured. Complete the free setup in FIREBASE_SETUP.md and firebase-config.js.',
     loginError: 'Sign-in failed. Check your account and try again.',
-    loginInvalidCredentials: 'Firebase did not accept this email and password. Check the exact account email and password, then try again.',
+    loginInvalidCredentials: 'Sign-in failed. Check your account and try again.',
     loginProviderDisabled: 'Email/Password sign-in is disabled. Enable it in Firebase Console under Authentication → Sign-in method.',
     loginRateLimited: 'Too many sign-in attempts. Wait a while before trying again.',
     loginNetworkError: 'Could not reach Firebase. Check your internet connection and try again.',
@@ -61,6 +67,12 @@ const copy = {
     notProvided: '—',
     emptyContent: 'No updates have been created yet.',
     saveError: 'Could not save this update.',
+    requiredFieldsError: 'Enter a title and details before saving.',
+    fileLimitError: 'A result can have up to 10 files, each no larger than 5 MB.',
+    fileUploadError: 'Could not upload the result file. Check your connection and try again.',
+    fileCleanupError: 'The update was saved, but one or more removed files could not be deleted.',
+    resultFiles: 'Result files',
+    removeFile: 'Remove',
     saved: 'Update saved.',
     deleteConfirm: 'Delete this item permanently?',
     reviewed: 'Mark reviewed',
@@ -72,7 +84,7 @@ const copy = {
   kn: {
     setup: 'Firebase ಇನ್ನೂ ಹೊಂದಿಸಿಲ್ಲ. FIREBASE_SETUP.md ಮತ್ತು firebase-config.js ನಲ್ಲಿನ ಉಚಿತ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.',
     loginError: 'ಪ್ರವೇಶ ವಿಫಲವಾಗಿದೆ. ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-    loginInvalidCredentials: 'ಈ ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು Firebase ಒಪ್ಪಿಲ್ಲ. ಸರಿಯಾದ ಖಾತೆ ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    loginInvalidCredentials: 'ಪ್ರವೇಶ ವಿಫಲವಾಗಿದೆ. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     loginProviderDisabled: 'ಇಮೇಲ್/ಪಾಸ್‌ವರ್ಡ್ ಪ್ರವೇಶ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ. Firebase Console → Authentication → Sign-in method ನಲ್ಲಿ ಅದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.',
     loginRateLimited: 'ಹಲವಾರು ಬಾರಿ ಪ್ರವೇಶಿಸಲು ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     loginNetworkError: 'Firebase ಅನ್ನು ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
@@ -98,6 +110,12 @@ const copy = {
     notProvided: '—',
     emptyContent: 'ಯಾವುದೇ ಮಾಹಿತಿ ರಚಿಸಲಾಗಿಲ್ಲ.',
     saveError: 'ಮಾಹಿತಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ.',
+    requiredFieldsError: 'ಉಳಿಸುವ ಮೊದಲು ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
+    fileLimitError: 'ಒಂದು ಫಲಿತಾಂಶಕ್ಕೆ ಗರಿಷ್ಠ 10 ಫೈಲ್‌ಗಳು; ಪ್ರತಿ ಫೈಲ್ 5 MB ಮೀರಬಾರದು.',
+    fileUploadError: 'ಫಲಿತಾಂಶದ ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    fileCleanupError: 'ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ತೆಗೆದ ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗಲಿಲ್ಲ.',
+    resultFiles: 'ಫಲಿತಾಂಶದ ಫೈಲ್‌ಗಳು',
+    removeFile: 'ತೆಗೆದುಹಾಕಿ',
     saved: 'ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ.',
     deleteConfirm: 'ಈ ದಾಖಲೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?',
     reviewed: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ',
@@ -122,10 +140,19 @@ const emailErrorMessages = {
   'auth/network-request-failed': 'loginNetworkError'
 };
 
+let statusTimeout;
+
 const showStatus = (message, isError = false) => {
+  window.clearTimeout(statusTimeout);
   status.textContent = message;
   status.classList.toggle('is-error', isError);
+  status.classList.toggle('is-success', !isError);
+  status.setAttribute('role', isError ? 'alert' : 'status');
+  status.setAttribute('aria-live', isError ? 'assertive' : 'polite');
   status.hidden = false;
+  statusTimeout = window.setTimeout(() => {
+    status.hidden = true;
+  }, isError ? 7000 : 5000);
 };
 
 const showLoadError = (error) => {
@@ -168,6 +195,7 @@ const renderAlumni = async () => {
   ].forEach((key) => {
     headerRow.append(makeElement('th', '', text(key)));
   });
+
   tableHead.append(headerRow);
   const tableBody = document.createElement('tbody');
 
@@ -234,13 +262,81 @@ const renderAlumni = async () => {
 
 let editingId = null;
 let editingCreatedAt = null;
+let editingAttachments = [];
+let originalEditingAttachments = [];
+
+const renderResultFiles = () => {
+  resultFilesList.replaceChildren();
+  editingAttachments.forEach((attachment) => {
+    const item = makeElement('li', '', attachment.name);
+    const removeButton = makeElement('button', 'btn btn-secondary', text('removeFile'));
+    removeButton.type = 'button';
+    removeButton.addEventListener('click', () => {
+      editingAttachments = editingAttachments.filter((file) => file.key !== attachment.key);
+      renderResultFiles();
+    });
+    item.append(removeButton);
+    resultFilesList.append(item);
+  });
+
+  Array.from(resultFilesInput.files || []).forEach((file) => {
+    resultFilesList.append(makeElement('li', 'admin-result-file-pending', file.name));
+  });
+};
 
 const resetContentForm = () => {
   editingId = null;
   editingCreatedAt = null;
+  editingAttachments = [];
+  originalEditingAttachments = [];
   contentForm.reset();
+  renderResultFiles();
   saveButton.textContent = document.documentElement.lang === 'kn' ? 'ಮಾಹಿತಿ ಉಳಿಸಿ' : 'Save update';
   cancelEditButton.hidden = true;
+  updateResultFilesVisibility();
+};
+
+function updateResultFilesVisibility() {
+  const isResult = contentForm.elements.type.value === 'result';
+  resultFilesField.hidden = !isResult;
+  if (!isResult) {
+    resultFilesInput.value = '';
+  }
+  renderResultFiles();
+}
+
+updateResultFilesVisibility();
+
+const isAllowedResultFile = (file) => {
+  const extension = file.name.match(/\.[^.]+$/)?.[0].toLowerCase();
+  return ['.pdf', '.xls', '.xlsx'].includes(extension) && file.size > 0 && file.size <= maxResultFileSize;
+};
+
+const callResultFiles = async (method, body, file) => {
+  const token = await auth.currentUser.getIdToken();
+  const headers = { Authorization: `Bearer ${token}` };
+  if (file) {
+    headers['Content-Type'] = 'application/octet-stream';
+    headers['X-File-Name'] = encodeURIComponent(file.name);
+  } else if (body) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const response = await fetch('/.netlify/functions/result-files', {
+    method,
+    headers,
+    body: file || (body ? JSON.stringify(body) : undefined)
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.error || `Result file request failed with HTTP ${response.status}.`);
+  }
+  return response.status === 204 ? null : response.json();
+};
+
+const deleteResultFiles = async (attachments) => {
+  await Promise.all(attachments.map((attachment) =>
+    callResultFiles('DELETE', { key: attachment.key })
+  ));
 };
 
 const renderUpdates = async () => {
@@ -265,17 +361,27 @@ const renderUpdates = async () => {
       `${locale.types[update.type] || update.type} · ${locale.states[update.status] || update.status}${update.eventDate ? ` · ${update.eventDate}` : ''}`
     );
     const body = makeElement('p', 'admin-record-message', update.body);
+    const attachmentNames = Array.isArray(update.attachments)
+      ? update.attachments.map((attachment) => attachment.name).filter((name) => typeof name === 'string')
+      : [];
+    if (attachmentNames.length) {
+      card.append(makeElement('p', 'admin-record-attachments', `${locale.resultFiles}: ${attachmentNames.join(', ')}`));
+    }
     const actions = makeElement('div', 'admin-record-actions');
     const editButton = makeElement('button', 'btn btn-secondary', text('edit'));
     editButton.type = 'button';
     editButton.addEventListener('click', () => {
       editingId = update.id;
       editingCreatedAt = update.createdAt;
+      editingAttachments = Array.isArray(update.attachments) ? update.attachments.slice() : [];
+      originalEditingAttachments = editingAttachments.slice();
       contentForm.elements.type.value = update.type;
       contentForm.elements.title.value = update.title;
       contentForm.elements.body.value = update.body;
       contentForm.elements.eventDate.value = update.eventDate;
       contentForm.elements.status.value = update.status;
+      resultFilesInput.value = '';
+      updateResultFilesVisibility();
       saveButton.textContent = document.documentElement.lang === 'kn' ? 'ಬದಲಾವಣೆ ಉಳಿಸಿ' : 'Save changes';
       cancelEditButton.hidden = false;
       contentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -287,10 +393,13 @@ const renderUpdates = async () => {
       if (!window.confirm(text('deleteConfirm'))) return;
       try {
         await deleteDoc(doc(db, 'siteUpdates', update.id));
+        if (Array.isArray(update.attachments)) await deleteResultFiles(update.attachments);
         await renderUpdates();
       } catch (error) {
         console.error('School update could not be deleted.', error);
-        showStatus(text('loadError'), true);
+        showStatus(error.message.includes('Result file request failed')
+          ? text('fileCleanupError')
+          : text('loadError'), true);
       }
     });
 
@@ -431,38 +540,106 @@ if (!isConfigured) {
 
 contentForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (saveButton.disabled) return;
   if (!auth?.currentUser?.emailVerified) {
     showStatus(text('loadError'), true);
     return;
   }
 
+  const titleField = contentForm.elements.title;
+  const bodyField = contentForm.elements.body;
+  if (!titleField.value.trim() || !bodyField.value.trim()) {
+    showStatus(text('requiredFieldsError'), true);
+    (titleField.value.trim() ? bodyField : titleField).focus();
+    return;
+  }
+
+  const selectedFiles = Array.from(resultFilesInput.files || []);
+  if (selectedFiles.some((file) => !isAllowedResultFile(file))
+    || editingAttachments.length + selectedFiles.length > maxResultFiles
+    || (contentForm.elements.type.value !== 'result' && selectedFiles.length)) {
+    showStatus(text('fileLimitError'), true);
+    return;
+  }
+
+  const newlyUploaded = [];
+  let saved = false;
+  let uploadingFiles = false;
+  const priorAttachments = editingId ? originalEditingAttachments.slice() : [];
   const data = {
     type: contentForm.elements.type.value,
     title: contentForm.elements.title.value.trim(),
     body: contentForm.elements.body.value.trim(),
     eventDate: contentForm.elements.eventDate.value,
+    attachments: [],
     status: contentForm.elements.status.value,
     authorEmail: auth.currentUser.email,
     createdAt: editingCreatedAt || serverTimestamp(),
     updatedAt: serverTimestamp()
   };
+  const formControlStates = Array.from(contentForm.elements, (control) => [control, control.disabled]);
+  formControlStates.forEach(([control]) => {
+    control.disabled = true;
+  });
 
   try {
+    uploadingFiles = selectedFiles.length > 0;
+    for (const file of selectedFiles) {
+      newlyUploaded.push(await callResultFiles('POST', null, file));
+    }
+    uploadingFiles = false;
+    data.attachments = contentForm.elements.type.value === 'result'
+      ? [...editingAttachments, ...newlyUploaded]
+      : [];
+    if (data.attachments.length > maxResultFiles) throw new Error('A result can have at most 10 files.');
+
     if (editingId) {
-      await updateDoc(doc(db, 'siteUpdates', editingId), data);
+      await updateDoc(doc(db, 'siteUpdates', editingId), { ...data, pdfUrl: deleteField() });
     } else {
       await addDoc(collection(db, 'siteUpdates'), data);
     }
+    saved = true;
+    const removed = priorAttachments.filter((attachment) =>
+      !data.attachments.some((file) => file.key === attachment.key)
+    );
     resetContentForm();
-    await renderUpdates();
     showStatus(text('saved'));
+    try {
+      await renderUpdates();
+    } catch (error) {
+      console.error('School update was saved, but the admin list could not be refreshed.', error);
+      showStatus(text('loadError'), true);
+    }
+    if (removed.length) {
+      try {
+        await deleteResultFiles(removed);
+      } catch (error) {
+        console.error('Removed result files could not all be deleted.', error);
+        showStatus(text('fileCleanupError'), true);
+      }
+    }
   } catch (error) {
+    if (!saved) {
+      try {
+        await deleteResultFiles(newlyUploaded);
+      } catch (cleanupError) {
+        console.error('New result files could not be cleaned up after a failed save.', cleanupError);
+      }
+    }
     console.error('School update could not be saved.', error);
-    showStatus(text('saveError'), true);
+    showStatus(uploadingFiles
+      ? text('fileUploadError')
+      : text('saveError'), true);
+  } finally {
+    formControlStates.forEach(([control, wasDisabled]) => {
+      control.disabled = wasDisabled;
+    });
   }
 });
 
 cancelEditButton.addEventListener('click', resetContentForm);
+contentForm.elements.type.addEventListener('change', updateResultFilesVisibility);
+resultFilesInput.addEventListener('change', renderResultFiles);
 logoutButton.addEventListener('click', async () => {
   try {
     await signOut(auth);

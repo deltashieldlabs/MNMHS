@@ -7,29 +7,51 @@ if (!form) {
 }
 
 form.dataset.firebaseReady = 'true';
-const status = form.querySelector('.form-status');
+const toast = form.querySelector('[data-alumni-toast]');
 const submitButton = form.querySelector('button[type="submit"]');
+const phoneField = form.elements.phone;
 const statusText = {
   en: {
-    setup: 'Online registration is not configured yet. Please contact the school directly.',
     success: 'Thank you. Your details were submitted for review.',
     error: 'We could not submit your registration. Please try again later.'
   },
   kn: {
-    setup: 'ಆನ್‌ಲೈನ್ ನೋಂದಣಿ ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಶಾಲೆಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ.',
     success: 'ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.',
     error: 'ನಿಮ್ಮ ನೋಂದಣಿಯನ್ನು ಸಲ್ಲಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
   }
 };
 
-const setStatus = (key) => {
+let toastTimeout;
+
+const validatePhone = () => {
+  const phone = phoneField.value.trim();
   const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
-  status.textContent = statusText[language][key];
+  const message = language === 'kn'
+    ? 'ನಿಖರವಾಗಿ 10 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ.'
+    : 'Enter exactly 10 digits.';
+  phoneField.setCustomValidity(phone && !/^[0-9]{10}$/.test(phone) ? message : '');
+};
+
+phoneField.addEventListener('input', validatePhone);
+
+const setToast = (key) => {
+  const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
+  toast.textContent = statusText[language][key];
+  toast.hidden = false;
+  toast.setAttribute('role', key === 'success' ? 'status' : 'alert');
+  toast.setAttribute('aria-live', key === 'success' ? 'polite' : 'assertive');
+  toast.classList.toggle('is-success', key === 'success');
+  toast.classList.toggle('is-error', key !== 'success');
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 6000);
 };
 
 if (isConfigured) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    validatePhone();
     if (!form.reportValidity()) return;
 
     const formData = new FormData(form);
@@ -56,10 +78,10 @@ if (isConfigured) {
         submittedAt: serverTimestamp()
       });
       form.reset();
-      setStatus('success');
+      setToast('success');
     } catch (error) {
       console.error('Alumni registration could not be submitted.', error);
-      setStatus('error');
+      setToast('error');
     } finally {
       submitButton.disabled = false;
     }

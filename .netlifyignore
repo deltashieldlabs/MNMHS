@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+.netlify/
+.firebase/
+*.pem
+*.key
+service-account*.json
+*-service-account*.json
+firebase-adminsdk-*.json
