@@ -23,7 +23,7 @@ const messages = {
     notConfigured: 'School updates are not available right now.',
     viewFile: 'View / download',
     upcoming: 'Upcoming',
-    types: { announcement: 'Announcement', event: 'Event', result: 'Result summary' }
+    types: { announcement: 'Announcement', event: 'Event', result: 'Results' }
   },
   kn: {
     loading: 'ಶಾಲಾ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
@@ -32,7 +32,7 @@ const messages = {
     notConfigured: 'ಶಾಲಾ ಮಾಹಿತಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ.',
     viewFile: 'ವೀಕ್ಷಿಸಿ / ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
     upcoming: 'ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮ',
-    types: { announcement: 'ಪ್ರಕಟಣೆ', event: 'ಕಾರ್ಯಕ್ರಮ', result: 'ಫಲಿತಾಂಶ ಸಾರಾಂಶ' }
+    types: { announcement: 'ಪ್ರಕಟಣೆ', event: 'ಕಾರ್ಯಕ್ರಮ', result: 'ಫಲಿತಾಂಶಗಳು' }
   }
 };
 
@@ -116,6 +116,13 @@ if (!isConfigured) {
       const content = document.createElement('div');
       content.className = 'school-update-content';
 
+      const titleRow = document.createElement('div');
+      titleRow.className = 'school-update-title-row';
+      titleRow.append(title);
+
+      const fileActions = document.createElement('div');
+      fileActions.className = 'school-update-files';
+
       const heading = document.createElement('div');
       heading.className = 'school-update-heading';
       const icon = document.createElement('span');
@@ -134,14 +141,6 @@ if (!isConfigured) {
       body.className = 'school-update-body';
       body.textContent = update.body;
 
-      content.append(title);
-      if (update.eventDate) {
-        const date = document.createElement('p');
-        date.className = 'update-date';
-        date.textContent = update.eventDate;
-        content.append(date);
-      }
-      content.append(body);
       if (update.type === 'result') {
         const attachments = Array.isArray(update.attachments) ? update.attachments : [];
         attachments.forEach((attachment) => {
@@ -155,7 +154,7 @@ if (!isConfigured) {
           fileLink.target = '_blank';
           fileLink.rel = 'noopener noreferrer';
           fileLink.textContent = `${getMessages().viewFile}: ${attachment.name}`;
-          content.append(fileLink);
+          fileActions.append(fileLink);
         });
         if (!attachments.length && typeof update.pdfUrl === 'string') {
           try {
@@ -167,13 +166,24 @@ if (!isConfigured) {
               pdfLink.target = '_blank';
               pdfLink.rel = 'noopener noreferrer';
               pdfLink.textContent = getMessages().viewFile;
-              content.append(pdfLink);
+              fileActions.append(pdfLink);
             }
           } catch (error) {
             console.error('Legacy published result contains an invalid PDF link.', update.id);
           }
         }
       }
+      if (fileActions.childElementCount) titleRow.append(fileActions);
+
+      content.append(titleRow);
+      if (update.eventDate) {
+        const date = document.createElement('p');
+        date.className = 'update-date';
+        date.textContent = update.eventDate;
+        content.append(date);
+      }
+      content.append(body);
+
       card.append(heading, content);
       list.append(card);
     });

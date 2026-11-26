@@ -7,9 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=fluid-design-v19" />
   </head>
-  <body>
+  <body class="contact-page">
     <nav class="navbar">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="M.N.M High School home">
@@ -47,16 +47,12 @@
             <span class="eyebrow eyebrow-secondary" data-i18n="nav.contact">Contact</span>
             <h1 data-i18n="contact.title">Get in touch</h1>
             <p data-i18n="contact.subtitle">We look forward to helping your child begin a strong school journey.</p>
+            <div class="contact-hero-actions">
+              <a class="btn btn-primary" href="#contact-details" data-i18n="contact.cta.details">Contact Us</a>
+              <a class="btn btn-secondary" href="#enquiry-modal" data-enquiry-open aria-haspopup="dialog" aria-controls="enquiry-modal" data-i18n="contact.cta.enquiry">Fill Enquiry Form</a>
+            </div>
           </div>
-          <div class="page-hero-panel">
-            <img src="https://images.pexels.com/photos/3231359/pexels-photo-3231359.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Indian students learning together in a classroom" />
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section muted-section">
-        <div class="container contact-grid">
-          <div class="contact-card">
+          <div class="contact-card" id="contact-details">
             <h3 data-i18n="contact.info.title">School Contact</h3>
             <ul>
               <li><strong data-i18n="contact.info.phone">Phone:</strong> +91 98765 43210</li>
@@ -66,70 +62,25 @@
             </ul>
             <a class="btn btn-primary" href="https://wa.me/919876543210?text=Hello%20M.N.M%20High%20School%2C%20I%20want%20to%20contact%20you." target="_blank" rel="noreferrer" data-i18n="contact.info.whatsapp">WhatsApp Us</a>
           </div>
-
-          <div class="contact-card">
-            <h3 data-i18n="contact.form.title">Enquiry Form</h3>
-            <form id="enquiry-form" class="enquiry-form">
-              <div class="form-grid">
-                <div>
-                  <label for="name" data-i18n="contact.form.name">Full Name</label>
-                  <input class="field" id="name" name="name" type="text" placeholder="Your name" data-i18n-placeholder="contact.form.name.placeholder" autocomplete="name" required />
-                </div>
-                <div>
-                  <label for="phone" data-i18n="contact.form.phone">Phone Number</label>
-                  <input class="field" id="phone" name="phone" type="tel" placeholder="Your phone" data-i18n-placeholder="contact.form.phone.placeholder" autocomplete="tel" required />
-                </div>
-              </div>
-
-              <div class="form-grid" style="margin-top: 18px;">
-                <div>
-                  <label for="email" data-i18n="contact.form.email">Email Address</label>
-                  <input class="field" id="email" name="email" type="email" placeholder="Your email" data-i18n-placeholder="contact.form.email.placeholder" autocomplete="email" />
-                </div>
-                <div>
-                  <label for="class" data-i18n="contact.form.class">Class Interested</label>
-                  <select class="field" id="class" name="class" required>
-                    <option value="" data-i18n="contact.form.class.placeholder">Select class</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="margin-top: 18px;">
-                <label for="message" data-i18n="contact.form.message">Message</label>
-                <textarea id="message" name="message" placeholder="Tell us about your enquiry" data-i18n-placeholder="contact.form.message.placeholder"></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button class="btn btn-primary submit-btn" type="submit" name="submit-method" value="whatsapp" data-i18n="contact.form.whatsapp">Send via WhatsApp</button>
-                <button class="btn btn-secondary submit-btn" type="submit" name="submit-method" value="email" data-i18n="contact.form.email-submit">Send via Email</button>
-              </div>
-              <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="contact.form.hint">WhatsApp or your email app will open with your enquiry ready to send.</p>
-            </form>
+          <div class="contact-map-panel">
+            <div>
+              <span class="eyebrow eyebrow-secondary" data-i18n="contact.map.label">Visit Us</span>
+              <h2 data-i18n="contact.map.title">Find M.N.M High School</h2>
+              <p data-i18n="contact.map.address">CGFC+PJ4, Mathagonda School Rd, Jaya Nagar, Gangavathi, Karnataka 583227</p>
+            </div>
+            <div class="map-frame">
+              <iframe
+                title="M.N.M High School location on Google Maps"
+                src="https://www.google.com/maps?q=CGFC%2BPJ4%2C%20Mathagonda%20School%20Rd%2C%20Jaya%20Nagar%2C%20Gangavathi%2C%20Karnataka%20583227&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="page-section map-section">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow eyebrow-secondary" data-i18n="contact.map.label">Visit Us</span>
-            <h2 data-i18n="contact.map.title">Find M.N.M High School</h2>
-            <p data-i18n="contact.map.address">CGFC+PJ4, Mathagonda School Rd, Jaya Nagar, Gangavathi, Karnataka 583227</p>
-          </div>
-          <div class="map-frame">
-            <iframe
-              title="M.N.M High School location on Google Maps"
-              src="https://www.google.com/maps?q=CGFC%2BPJ4%2C%20Mathagonda%20School%20Rd%2C%20Jaya%20Nagar%2C%20Gangavathi%2C%20Karnataka%20583227&amp;output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="footer">
@@ -163,10 +114,10 @@
     <dialog class="enquiry-dialog" id="enquiry-modal" aria-labelledby="enquiry-modal-title"><div class="enquiry-modal-header"><div><span class="eyebrow eyebrow-secondary" data-i18n="enquiry.modal.eyebrow">M.N.M High School</span><h2 id="enquiry-modal-title" data-i18n="enquiry.modal.title">Make an Enquiry</h2><p data-i18n="enquiry.modal.description">Share a few details and our school team can help you with admissions.</p></div><button class="enquiry-modal-close" type="button" data-enquiry-close aria-label="Close enquiry form">×</button></div>
       <form class="enquiry-form enquiry-modal-form"><div class="form-grid"><div><label for="modal-name" data-i18n="contact.form.name">Full Name</label><input class="field" id="modal-name" name="name" type="text" data-i18n-placeholder="contact.form.name.placeholder" placeholder="Your name" autocomplete="name" required /></div><div><label for="modal-phone" data-i18n="contact.form.phone">Phone Number</label><input class="field" id="modal-phone" name="phone" type="tel" data-i18n-placeholder="contact.form.phone.placeholder" placeholder="Your phone number" autocomplete="tel" required /></div></div>
         <div class="form-grid"><div><label for="modal-email" data-i18n="contact.form.email">Email Address</label><input class="field" id="modal-email" name="email" type="email" data-i18n-placeholder="contact.form.email.placeholder" placeholder="Your email address" autocomplete="email" /></div><div><label for="modal-class" data-i18n="contact.form.class">Class Interested</label><select class="field" id="modal-class" name="class" required><option value="" data-i18n="contact.form.class.placeholder">Select class</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div>
-        <div><label for="modal-message" data-i18n="contact.form.message">Message</label><textarea id="modal-message" name="message" data-i18n-placeholder="contact.form.message.placeholder" placeholder="Tell us about your enquiry"></textarea></div><div class="form-actions"><button class="btn btn-primary submit-btn" type="submit" name="submit-method" value="whatsapp" data-i18n="contact.form.whatsapp">Send via WhatsApp</button><button class="btn btn-secondary submit-btn" type="submit" name="submit-method" value="email" data-i18n="contact.form.email-submit">Send via Email</button></div><p class="form-status" role="status" aria-live="polite" data-i18n="contact.form.hint">WhatsApp or your email app will open with your enquiry ready to send.</p></form>
+        <div><label for="modal-message" data-i18n="contact.form.message">Message</label><textarea id="modal-message" name="message" data-i18n-placeholder="contact.form.message.placeholder" placeholder="Tell us about your enquiry"></textarea></div><div class="form-actions"><button class="btn btn-primary submit-btn" type="submit" name="submit-method" value="whatsapp" data-i18n="contact.form.whatsapp">Send via WhatsApp</button><button class="btn btn-primary submit-btn" type="submit" name="submit-method" value="email" data-i18n="contact.form.email-submit">Send via Email</button></div><p class="form-status" role="status" aria-live="polite" data-i18n="contact.form.hint">WhatsApp or your email app will open with your enquiry ready to send.</p></form>
     </dialog>
     <a class="floating-whatsapp" href="https://wa.me/919876543210?text=Hello%20M.N.M%20High%20School%2C%20I%20want%20to%20contact%20the%20school." target="_blank" rel="noreferrer" aria-label="WhatsApp contact" data-i18n="contact.floating.whatsapp">WhatsApp</a>
 
-    <script src="script.js?v=language-menu-fix"></script>
+    <script src="script.js?v=contact-cta-v1"></script>
   </body>
 </html>

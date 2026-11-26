@@ -78,7 +78,7 @@ const copy = {
     reviewed: 'Mark reviewed',
     delete: 'Delete',
     edit: 'Edit',
-    types: { announcement: 'Announcement', event: 'Event', result: 'Result summary' },
+    types: { announcement: 'Announcement', event: 'Event', result: 'Results' },
     states: { pending: 'Pending', reviewed: 'Reviewed', draft: 'Draft', published: 'Published' }
   },
   kn: {
@@ -121,7 +121,7 @@ const copy = {
     reviewed: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ',
     delete: 'ಅಳಿಸಿ',
     edit: 'ತಿದ್ದುಪಡಿ',
-    types: { announcement: 'ಪ್ರಕಟಣೆ', event: 'ಕಾರ್ಯಕ್ರಮ', result: 'ಫಲಿತಾಂಶ ಸಾರಾಂಶ' },
+    types: { announcement: 'ಪ್ರಕಟಣೆ', event: 'ಕಾರ್ಯಕ್ರಮ', result: 'ಫಲಿತಾಂಶಗಳು' },
     states: { pending: 'ಪರಿಶೀಲನೆ ಬಾಕಿ', reviewed: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ', draft: 'ಕರಡು', published: 'ಪ್ರಕಟಿಸಲಾಗಿದೆ' }
   }
 };
