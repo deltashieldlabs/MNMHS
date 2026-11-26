@@ -423,7 +423,17 @@ const translations = {
 
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
+const navbar = document.querySelector('.navbar');
 const backgroundVideos = document.querySelectorAll('[data-background-video]');
+
+if (navbar) {
+  const updateNavbarOnScroll = () => {
+    navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  updateNavbarOnScroll();
+  window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+}
 
 if (backgroundVideos.length > 0) {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -545,7 +555,7 @@ function applyLanguage(lang) {
   }
 
   if (langToggle) {
-    langToggle.textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'EN';
+    langToggle.textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
   }
 
   localStorage.setItem('mnm-lang', lang);
