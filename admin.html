@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=fluid-design-v25" />
+    <link rel="stylesheet" href="styles.css?v=admin-tabs-v12" />
   </head>
   <body class="admin-page">
     <nav class="navbar">
@@ -92,59 +92,79 @@
           <button class="btn btn-secondary" type="button" data-admin-logout data-i18n="admin.signOut">Sign out</button>
         </div>
 
-        <section class="contact-card admin-panel">
-          <h2 data-i18n="admin.content">Announcements, events and results</h2>
-          <p class="admin-privacy-note">Do not publish student-identifiable results or sensitive personal information.</p>
-          <form class="admin-form" data-admin-content-form novalidate>
-            <div class="form-grid">
-              <div>
-                <label for="update-type" data-i18n="admin.type">Content type</label>
-                <select class="field" id="update-type" name="type" required>
-                  <option value="announcement" data-i18n="admin.announcement">Announcement</option>
-                  <option value="event" data-i18n="admin.event">Event</option>
-                  <option value="result" data-i18n="admin.result">Result summary</option>
-                </select>
-              </div>
-              <div>
-                <label for="update-status" data-i18n="admin.status">Publication status</label>
-                <select class="field" id="update-status" name="status" required>
-                  <option value="draft" data-i18n="admin.draft">Draft</option>
-                  <option value="published" data-i18n="admin.published">Published</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label for="update-title" data-i18n="admin.titleField">Title</label>
-              <input class="field" id="update-title" name="title" type="text" maxlength="160" required />
-            </div>
-            <div data-result-files-field hidden>
-              <label for="update-result-files" data-i18n="admin.resultFiles">Upload PDF or Excel files</label>
-              <input class="field" id="update-result-files" name="resultFiles" type="file" accept=".pdf,.xls,.xlsx,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple />
-              <small data-i18n="admin.resultFilesHint">Up to 10 files per result, 5 MB maximum per file.</small>
-              <ul class="admin-result-files" data-result-files-list aria-live="polite"></ul>
-            </div>
-            <div>
-              <label for="update-body" data-i18n="admin.body">Details</label>
-              <textarea class="field" id="update-body" name="body" maxlength="4000" rows="5" required></textarea>
-            </div>
-            <div>
-              <label for="update-date" data-i18n="admin.date">Event or result date (optional)</label>
-              <input class="field" id="update-date" name="eventDate" type="date" />
-            </div>
-            <div class="form-actions">
-              <button class="btn btn-primary" type="submit" data-i18n="admin.save">Save update</button>
-              <button class="btn btn-secondary" type="button" data-admin-cancel-edit hidden data-i18n="admin.cancelEdit">Cancel edit</button>
-            </div>
-          </form>
-          <div class="admin-record-list" data-admin-content-list></div>
-        </section>
+        <div class="admin-tablist" role="tablist" aria-label="Admin sections">
+          <button class="admin-tab is-active" id="admin-publish-tab" type="button" role="tab" aria-selected="true" aria-controls="admin-publish-panel" tabindex="0" data-admin-tab="publish" data-i18n="admin.tab.publish">Publish</button>
+          <button class="admin-tab" id="admin-events-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-events-panel" tabindex="-1" data-admin-tab="events" data-i18n="admin.tab.events">Events</button>
+          <button class="admin-tab" id="admin-alumni-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-alumni-panel" tabindex="-1" data-admin-tab="alumni" data-i18n="admin.tab.alumni">Alumni Register</button>
+        </div>
 
-        <section class="contact-card admin-panel">
-          <h2 data-i18n="admin.alumni">Alumni registrations</h2>
-          <p>These contact details are private and visible only to authorized staff.</p>
-          <div class="admin-record-list" data-admin-alumni-list></div>
-        </section>
+        <div class="admin-tab-panel" id="admin-publish-panel" role="tabpanel" aria-labelledby="admin-publish-tab" tabindex="0" data-admin-tab-panel="publish">
+          <section class="contact-card admin-panel">
+            <h2 data-i18n="admin.publish">Publish school updates</h2>
+            <p class="admin-tab-description" data-i18n="admin.publishDescription">Create announcements, events, or result summaries. Choose draft or published status.</p>
+            <p class="admin-privacy-note">Do not publish student-identifiable results or sensitive personal information.</p>
+            <form class="admin-form" data-admin-content-form novalidate>
+                <div class="form-grid">
+                  <div data-admin-type-field>
+                    <label for="update-type" data-i18n="admin.type">Content type</label>
+                    <select class="field" id="update-type" name="type" required>
+                      <option value="announcement" data-i18n="admin.announcement">Announcement</option>
+                      <option value="event" data-i18n="admin.event">Event</option>
+                      <option value="result" data-i18n="admin.result">Results</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="update-status" data-i18n="admin.status">Publication status</label>
+                    <select class="field" id="update-status" name="status" required>
+                      <option value="draft" data-i18n="admin.draft">Draft</option>
+                      <option value="published" data-i18n="admin.published">Published</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="update-title" data-i18n="admin.titleField">Title</label>
+                  <input class="field" id="update-title" name="title" type="text" maxlength="160" required />
+                </div>
+                <div data-result-files-field hidden>
+                  <label for="update-result-files" data-i18n="admin.resultFiles">Upload PDF or Excel files</label>
+                  <input class="field" id="update-result-files" name="resultFiles" type="file" accept=".pdf,.xls,.xlsx,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple />
+                  <small data-i18n="admin.resultFilesHint">Up to 10 files per result, 5 MB maximum per file.</small>
+                  <ul class="admin-result-files" data-result-files-list aria-live="polite"></ul>
+                </div>
+                <div>
+                  <label for="update-body" data-i18n="admin.body">Details</label>
+                  <textarea class="field" id="update-body" name="body" maxlength="4000" rows="3" required></textarea>
+                </div>
+                <div>
+                  <label for="update-date" data-i18n="admin.date">Event or result date (optional)</label>
+                  <input class="field" id="update-date" name="eventDate" type="date" />
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" data-i18n="admin.save">Save update</button>
+                  <button class="btn btn-secondary" type="button" data-admin-cancel-edit hidden data-i18n="admin.cancelEdit">Cancel edit</button>
+                </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="admin-tab-panel" id="admin-events-panel" role="tabpanel" aria-labelledby="admin-events-tab" tabindex="0" data-admin-tab-panel="events" hidden>
+          <section class="contact-card admin-panel">
+            <h2 data-i18n="admin.events">Published events and results</h2>
+            <p class="admin-tab-description" data-i18n="admin.eventDescription">Only published events and results are shown here.</p>
+            <h3 class="admin-subsection-heading admin-records-heading" data-i18n="admin.eventRecords">Published items</h3>
+            <div class="admin-record-list" data-admin-event-list></div>
+          </section>
+        </div>
+
+        <div class="admin-tab-panel" id="admin-alumni-panel" role="tabpanel" aria-labelledby="admin-alumni-tab" tabindex="0" data-admin-tab-panel="alumni" hidden>
+          <section class="contact-card admin-panel">
+            <h2 data-i18n="admin.alumni">Alumni registrations</h2>
+            <p>These contact details are private and visible only to authorized staff.</p>
+            <div class="admin-record-list" data-admin-alumni-list></div>
+          </section>
+        </div>
       </div>
+
     </main>
 
     <footer class="footer">
@@ -178,7 +198,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=scroll-header-v2"></script>
-    <script type="module" src="firebase-admin.js?v=results-label-v1"></script>
+    <script src="script.js?v=admin-tabs-v6"></script>
+    <script type="module" src="firebase-admin.js?v=admin-tabs-v13"></script>
   </body>
 </html>

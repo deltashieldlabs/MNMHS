@@ -16,6 +16,7 @@ import {
   updateDoc
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { auth, db, isConfigured } from './firebase-client.js';
+import { createExcelWorkbook } from './excel-export.js';
 
 const loginPanel = document.querySelector('[data-admin-login]');
 const verificationPanel = document.querySelector('[data-admin-verification]');
@@ -24,7 +25,9 @@ const loginForm = document.querySelector('[data-admin-login-form]');
 const resetPasswordButton = document.querySelector('[data-admin-reset-password]');
 const contentForm = document.querySelector('[data-admin-content-form]');
 const alumniList = document.querySelector('[data-admin-alumni-list]');
-const contentList = document.querySelector('[data-admin-content-list]');
+const eventList = document.querySelector('[data-admin-event-list]');
+const adminTabs = Array.from(document.querySelectorAll('[data-admin-tab]'));
+const adminTabPanels = Array.from(document.querySelectorAll('[data-admin-tab-panel]'));
 const status = document.querySelector('[data-admin-status]');
 const logoutButton = document.querySelector('[data-admin-logout]');
 const sendVerificationButton = document.querySelector('[data-admin-send-verification]');
@@ -58,14 +61,26 @@ const copy = {
     loadPermissionDenied: 'Firestore denied access. Publish the rules from firestore.rules in the same Firebase project used by this site.',
     emptyAlumni: 'No alumni registrations yet.',
     alumniTableLabel: 'Alumni registrations',
-    alumniNameYear: 'Name / leaving year',
-    alumniContact: 'Contact',
-    alumniCityProfession: 'City / profession',
+    alumniYearFilter: 'Filter by leaving year',
+    alumniAllYears: 'All years',
+    alumniYearNotProvided: 'Year not provided',
+    alumniNoMatches: 'No alumni registrations match this year.',
+    alumniExportExcel: 'Download Excel workbook',
+    alumniExportPdf: 'Print / Save PDF',
+    alumniExportPopupError: 'The print window was blocked. Allow pop-ups and try again.',
+    alumniName: 'Name',
+    alumniLeavingYear: 'Leaving year',
+    alumniPhone: 'Phone no.',
+    alumniEmail: 'Email',
+    alumniCity: 'City',
+    alumniProfession: 'Profession',
     alumniMessage: 'Message',
     alumniStatus: 'Status',
-    alumniActions: 'Actions',
+    alumniActions: 'Action',
     notProvided: '—',
-    emptyContent: 'No updates have been created yet.',
+    emptyEvents: 'No published events or results yet.',
+    save: 'Save update',
+    discardChanges: 'Discard unsaved changes and switch tabs?',
     saveError: 'Could not save this update.',
     requiredFieldsError: 'Enter a title and details before saving.',
     fileLimitError: 'A result can have up to 10 files, each no larger than 5 MB.',
@@ -73,13 +88,14 @@ const copy = {
     fileCleanupError: 'The update was saved, but one or more removed files could not be deleted.',
     resultFiles: 'Result files',
     removeFile: 'Remove',
+    saveChanges: 'Save changes',
     saved: 'Update saved.',
     deleteConfirm: 'Delete this item permanently?',
-    reviewed: 'Mark reviewed',
+    approve: 'Approve',
     delete: 'Delete',
     edit: 'Edit',
     types: { announcement: 'Announcement', event: 'Event', result: 'Results' },
-    states: { pending: 'Pending', reviewed: 'Reviewed', draft: 'Draft', published: 'Published' }
+    states: { pending: 'Pending', approved: 'Approved', draft: 'Draft', published: 'Published' }
   },
   kn: {
     setup: 'Firebase ಇನ್ನೂ ಹೊಂದಿಸಿಲ್ಲ. FIREBASE_SETUP.md ಮತ್ತು firebase-config.js ನಲ್ಲಿನ ಉಚಿತ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.',
@@ -101,14 +117,26 @@ const copy = {
     loadPermissionDenied: 'Firestore ಪ್ರವೇಶವನ್ನು ನಿರಾಕರಿಸಿದೆ. ಈ ತಾಣ ಬಳಸುವ ಅದೇ Firebase ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ firestore.rules ನಿಯಮಗಳನ್ನು ಪ್ರಕಟಿಸಿ.',
     emptyAlumni: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿಗಳು ಇನ್ನೂ ಇಲ್ಲ.',
     alumniTableLabel: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿಗಳು',
-    alumniNameYear: 'ಹೆಸರು / ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷ',
-    alumniContact: 'ಸಂಪರ್ಕ',
-    alumniCityProfession: 'ನಗರ / ವೃತ್ತಿ',
+    alumniYearFilter: 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷದಂತೆ ವಿಂಗಡಿಸಿ',
+    alumniAllYears: 'ಎಲ್ಲಾ ವರ್ಷಗಳು',
+    alumniYearNotProvided: 'ವರ್ಷ ನೀಡಿಲ್ಲ',
+    alumniNoMatches: 'ಈ ವರ್ಷಕ್ಕೆ ಹೊಂದುವ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿ ಇಲ್ಲ.',
+    alumniExportExcel: 'Excel ಕಾರ್ಯಪುಸ್ತಕ ಡೌನ್‌ಲೋಡ್',
+    alumniExportPdf: 'ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ',
+    alumniExportPopupError: 'ಮುದ್ರಣ ವಿಂಡೋವನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಪಾಪ್-ಅಪ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    alumniName: 'ಹೆಸರು',
+    alumniLeavingYear: 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷ',
+    alumniPhone: 'ದೂರವಾಣಿ ಸಂಖ್ಯೆ',
+    alumniEmail: 'ಇಮೇಲ್',
+    alumniCity: 'ನಗರ',
+    alumniProfession: 'ವೃತ್ತಿ',
     alumniMessage: 'ಸಂದೇಶ',
     alumniStatus: 'ಸ್ಥಿತಿ',
-    alumniActions: 'ಕ್ರಿಯೆಗಳು',
+    alumniActions: 'ಕ್ರಿಯೆ',
     notProvided: '—',
-    emptyContent: 'ಯಾವುದೇ ಮಾಹಿತಿ ರಚಿಸಲಾಗಿಲ್ಲ.',
+    emptyEvents: 'ಪ್ರಕಟಿತ ಕಾರ್ಯಕ್ರಮಗಳು ಅಥವಾ ಫಲಿತಾಂಶಗಳು ಇನ್ನೂ ಇಲ್ಲ.',
+    save: 'ಮಾಹಿತಿ ಉಳಿಸಿ',
+    discardChanges: 'ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಿ ಟ್ಯಾಬ್ ಬದಲಾಯಿಸಬೇಕೇ?',
     saveError: 'ಮಾಹಿತಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ.',
     requiredFieldsError: 'ಉಳಿಸುವ ಮೊದಲು ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
     fileLimitError: 'ಒಂದು ಫಲಿತಾಂಶಕ್ಕೆ ಗರಿಷ್ಠ 10 ಫೈಲ್‌ಗಳು; ಪ್ರತಿ ಫೈಲ್ 5 MB ಮೀರಬಾರದು.',
@@ -116,13 +144,14 @@ const copy = {
     fileCleanupError: 'ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ತೆಗೆದ ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗಲಿಲ್ಲ.',
     resultFiles: 'ಫಲಿತಾಂಶದ ಫೈಲ್‌ಗಳು',
     removeFile: 'ತೆಗೆದುಹಾಕಿ',
+    saveChanges: 'ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ',
     saved: 'ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ.',
     deleteConfirm: 'ಈ ದಾಖಲೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?',
-    reviewed: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ',
+    approve: 'ಅನುಮೋದಿಸಿ',
     delete: 'ಅಳಿಸಿ',
     edit: 'ತಿದ್ದುಪಡಿ',
     types: { announcement: 'ಪ್ರಕಟಣೆ', event: 'ಕಾರ್ಯಕ್ರಮ', result: 'ಫಲಿತಾಂಶಗಳು' },
-    states: { pending: 'ಪರಿಶೀಲನೆ ಬಾಕಿ', reviewed: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ', draft: 'ಕರಡು', published: 'ಪ್ರಕಟಿಸಲಾಗಿದೆ' }
+    states: { pending: 'ಪರಿಶೀಲನೆ ಬಾಕಿ', approved: 'ಅನುಮೋದಿಸಲಾಗಿದೆ', draft: 'ಕರಡು', published: 'ಪ್ರಕಟಿಸಲಾಗಿದೆ' }
   }
 };
 
@@ -169,6 +198,12 @@ const makeElement = (tag, className, value) => {
   return element;
 };
 
+const alumniStatusLabel = (status) => {
+  const language = document.documentElement.lang === 'kn' ? 'kn' : 'en';
+  const normalizedStatus = status === 'reviewed' ? 'approved' : status;
+  return copy[language].states[normalizedStatus] || normalizedStatus;
+};
+
 const renderAlumni = async () => {
   const snapshot = await getDocs(collection(db, 'alumniSubmissions'));
   const records = snapshot.docs
@@ -186,53 +221,91 @@ const renderAlumni = async () => {
   const tableHead = document.createElement('thead');
   const headerRow = document.createElement('tr');
   [
-    'alumniNameYear',
-    'alumniContact',
-    'alumniCityProfession',
+    'alumniName',
+    'alumniLeavingYear',
+    'alumniPhone',
+    'alumniEmail',
+    'alumniCity',
+    'alumniProfession',
     'alumniMessage',
     'alumniStatus',
     'alumniActions'
   ].forEach((key) => {
-    headerRow.append(makeElement('th', '', text(key)));
+    const header = makeElement('th', '', text(key));
+    header.scope = 'col';
+    headerRow.append(header);
   });
 
   tableHead.append(headerRow);
   const tableBody = document.createElement('tbody');
+  const toolbar = makeElement('div', 'admin-alumni-toolbar', '');
+  const filterLabel = makeElement('label', 'admin-alumni-filter', text('alumniYearFilter'));
+  const yearFilter = document.createElement('select');
+  yearFilter.className = 'field';
+  yearFilter.setAttribute('aria-label', text('alumniYearFilter'));
+  const allYearsOption = makeElement('option', '', text('alumniAllYears'));
+  allYearsOption.value = '';
+  yearFilter.append(allYearsOption);
 
-  records.forEach((record) => {
+  const years = [...new Set(records
+    .map((record) => String(record.schoolLeavingYear ?? '').trim())
+    .filter(Boolean))]
+    .sort((left, right) => Number(right) - Number(left) || right.localeCompare(left));
+  years.forEach((year) => {
+    const option = makeElement('option', '', year);
+    option.value = year;
+    yearFilter.append(option);
+  });
+
+  const hasMissingYear = records.some((record) => !String(record.schoolLeavingYear ?? '').trim());
+  if (hasMissingYear) {
+    const missingYearOption = makeElement('option', '', text('alumniYearNotProvided'));
+    missingYearOption.value = '__missing__';
+    yearFilter.append(missingYearOption);
+  }
+  filterLabel.append(yearFilter);
+
+  const excelButton = makeElement('button', 'btn btn-secondary', text('alumniExportExcel'));
+  excelButton.type = 'button';
+  const pdfButton = makeElement('button', 'btn btn-secondary', text('alumniExportPdf'));
+  pdfButton.type = 'button';
+  const exportActions = makeElement('div', 'admin-alumni-export-actions', '');
+  exportActions.append(excelButton, pdfButton);
+  toolbar.append(filterLabel, exportActions);
+
+  const valueCell = (value, className = '') => {
+    const content = value || text('notProvided');
+    const cell = makeElement('td', className, content);
+    cell.title = content;
+    return cell;
+  };
+
+  const alumniRows = records.map((record) => {
     const row = document.createElement('tr');
-    const nameYear = makeElement(
-      'td',
-      'admin-table-primary',
-      `${record.name || text('notProvided')}\n${record.schoolLeavingYear || text('notProvided')}`
-    );
-    const contact = makeElement(
-      'td',
-      '',
-      [record.phone, record.email].filter(Boolean).join('\n') || text('notProvided')
-    );
-    const cityProfession = makeElement(
-      'td',
-      '',
-      [record.city, record.profession].filter(Boolean).join('\n') || text('notProvided')
-    );
+    row.dataset.leavingYear = String(record.schoolLeavingYear ?? '').trim() || '__missing__';
+    const name = valueCell(record.name, 'admin-table-primary');
+    const leavingYear = valueCell(record.schoolLeavingYear);
+    const phone = valueCell(record.phone);
+    const email = valueCell(record.email);
+    const city = valueCell(record.city);
+    const profession = valueCell(record.profession);
     const message = makeElement('td', 'admin-table-message', record.message || text('notProvided'));
-    const state = makeElement('span', 'tag', copy[document.documentElement.lang === 'kn' ? 'kn' : 'en'].states[record.status] || record.status);
+    const state = makeElement('span', 'tag', alumniStatusLabel(record.status));
     const stateCell = document.createElement('td');
     stateCell.append(state);
     const actions = makeElement('div', 'admin-table-actions');
     if (record.status === 'pending') {
-      const reviewButton = makeElement('button', 'btn btn-secondary', text('reviewed'));
-      reviewButton.type = 'button';
-      reviewButton.addEventListener('click', async () => {
+      const approveButton = makeElement('button', 'btn btn-secondary', text('approve'));
+      approveButton.type = 'button';
+      approveButton.addEventListener('click', async () => {
         try {
-          await updateDoc(doc(db, 'alumniSubmissions', record.id), { status: 'reviewed' });
+          await updateDoc(doc(db, 'alumniSubmissions', record.id), { status: 'approved' });
           await renderAlumni();
         } catch (error) {
           showLoadError(error);
         }
       });
-      actions.append(reviewButton);
+      actions.append(approveButton);
     }
 
     const deleteButton = makeElement('button', 'btn btn-secondary', text('delete'));
@@ -250,20 +323,154 @@ const renderAlumni = async () => {
     actions.append(deleteButton);
     const actionsCell = document.createElement('td');
     actionsCell.append(actions);
-    row.append(nameYear, contact, cityProfession, message, stateCell, actionsCell);
+    row.append(name, leavingYear, phone, email, city, profession, message, stateCell, actionsCell);
     tableBody.append(row);
+    return row;
+  });
+
+  const noMatchesRow = document.createElement('tr');
+  const noMatchesCell = makeElement('td', 'admin-alumni-no-matches', text('alumniNoMatches'));
+  noMatchesCell.colSpan = 9;
+  noMatchesRow.append(noMatchesCell);
+  noMatchesRow.hidden = true;
+  tableBody.append(noMatchesRow);
+
+  const filteredRecords = () => records.filter((record) => {
+    const year = String(record.schoolLeavingYear ?? '').trim() || '__missing__';
+    return !yearFilter.value || yearFilter.value === year;
+  });
+
+  const exportFields = [
+    ['alumniName', (record) => record.name],
+    ['alumniLeavingYear', (record) => record.schoolLeavingYear],
+    ['alumniPhone', (record) => record.phone],
+    ['alumniEmail', (record) => record.email],
+    ['alumniCity', (record) => record.city],
+    ['alumniProfession', (record) => record.profession],
+    ['alumniMessage', (record) => record.message],
+    ['alumniStatus', (record) => alumniStatusLabel(record.status)]
+  ];
+
+  const updateFilteredRows = () => {
+    let visibleRows = 0;
+    alumniRows.forEach((row) => {
+      row.hidden = Boolean(yearFilter.value && row.dataset.leavingYear !== yearFilter.value);
+      if (!row.hidden) visibleRows += 1;
+    });
+    noMatchesRow.hidden = visibleRows > 0;
+    excelButton.disabled = visibleRows === 0;
+    pdfButton.disabled = visibleRows === 0;
+  };
+
+  yearFilter.addEventListener('change', updateFilteredRows);
+  excelButton.addEventListener('click', () => {
+    const header = exportFields.map(([key]) => text(key));
+    const sheetGroups = new Map();
+    filteredRecords().forEach((record) => {
+      const year = String(record.schoolLeavingYear ?? '').trim();
+      const groupKey = year || '__missing__';
+      if (!sheetGroups.has(groupKey)) {
+        sheetGroups.set(groupKey, { key: groupKey, name: year || text('alumniYearNotProvided'), records: [] });
+      }
+      sheetGroups.get(groupKey).records.push(record);
+    });
+
+    const orderedGroups = [...sheetGroups.values()].sort((left, right) => {
+      if (left.key === '__missing__') return 1;
+      if (right.key === '__missing__') return -1;
+      return Number(right.key) - Number(left.key) || right.key.localeCompare(left.key);
+    });
+    const workbookSheets = orderedGroups.map((group) => ({
+      name: group.name,
+      rows: [
+        header,
+        ...group.records.map((record) => exportFields.map(([, getValue]) => getValue(record) || text('notProvided')))
+      ]
+    }));
+    const workbook = createExcelWorkbook(workbookSheets);
+    const blob = new Blob([workbook], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const downloadUrl = URL.createObjectURL(blob);
+    const downloadLink = document.createElement('a');
+    const yearSuffix = yearFilter.value === '__missing__'
+      ? '-no-year'
+      : yearFilter.value
+        ? `-${yearFilter.value.replace(/[\\/:*?"<>|]/g, '-')}`
+        : '';
+    downloadLink.href = downloadUrl;
+    downloadLink.download = `alumni-registrations${yearSuffix}.xlsx`;
+    document.body.append(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  });
+
+  pdfButton.addEventListener('click', () => {
+    const printWindow = window.open('');
+    if (!printWindow) {
+      showStatus(text('alumniExportPopupError'), true);
+      return;
+    }
+
+    printWindow.opener = null;
+    const printDocument = printWindow.document;
+    const title = printDocument.createElement('title');
+    const style = printDocument.createElement('style');
+    const heading = printDocument.createElement('h1');
+    const printTable = printDocument.createElement('table');
+    const printHead = printDocument.createElement('thead');
+    const printHeaderRow = printDocument.createElement('tr');
+    const printBody = printDocument.createElement('tbody');
+    const selectedRecords = filteredRecords();
+    const filterLabel = yearFilter.selectedOptions[0].textContent;
+    const printTitle = `${text('alumniTableLabel')} - ${filterLabel}`;
+
+    title.textContent = printTitle;
+    heading.textContent = printTitle;
+    style.textContent = 'body{font:12px Arial,sans-serif;color:#172b3b;margin:24px}h1{font-size:20px;margin:0 0 16px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #9db1c3;padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e8f1f8}tr{break-inside:avoid}@page{size:landscape;margin:12mm}';
+
+    exportFields.forEach(([key]) => {
+      const cell = printDocument.createElement('th');
+      cell.textContent = text(key);
+      printHeaderRow.append(cell);
+    });
+    printHead.append(printHeaderRow);
+    selectedRecords.forEach((record) => {
+      const row = printDocument.createElement('tr');
+      exportFields.forEach(([, getValue]) => {
+        const cell = printDocument.createElement('td');
+        cell.textContent = getValue(record) || text('notProvided');
+        row.append(cell);
+      });
+      printBody.append(row);
+    });
+    printTable.append(printHead, printBody);
+    printDocument.head.append(title, style);
+    printDocument.body.append(heading, printTable);
+    printWindow.focus();
+    printWindow.print();
   });
 
   table.append(tableHead, tableBody);
   const tableWrap = makeElement('div', 'admin-table-wrap', '');
   tableWrap.append(table);
-  alumniList.append(tableWrap);
+  alumniList.append(toolbar, tableWrap);
+  updateFilteredRows();
 };
 
 let editingId = null;
 let editingCreatedAt = null;
 let editingAttachments = [];
 let originalEditingAttachments = [];
+let activeAdminTab = null;
+
+const hasUnsavedContent = () => Boolean(
+  editingId
+  || contentForm.elements.title.value.trim()
+  || contentForm.elements.body.value.trim()
+  || contentForm.elements.eventDate.value
+  || contentForm.elements.status.value !== 'draft'
+  || resultFilesInput.files.length
+);
 
 const renderResultFiles = () => {
   resultFilesList.replaceChildren();
@@ -291,7 +498,8 @@ const resetContentForm = () => {
   originalEditingAttachments = [];
   contentForm.reset();
   renderResultFiles();
-  saveButton.textContent = document.documentElement.lang === 'kn' ? 'ಮಾಹಿತಿ ಉಳಿಸಿ' : 'Save update';
+  saveButton.dataset.i18n = 'admin.save';
+  saveButton.textContent = text('save');
   cancelEditButton.hidden = true;
   updateResultFilesVisibility();
 };
@@ -304,6 +512,44 @@ function updateResultFilesVisibility() {
   }
   renderResultFiles();
 }
+
+const setActiveAdminTab = (name, focusTab = false) => {
+  if (name === activeAdminTab) return true;
+  if (hasUnsavedContent()) {
+    if (!window.confirm(text('discardChanges'))) return false;
+    resetContentForm();
+  }
+
+  activeAdminTab = name;
+  adminTabs.forEach((tab) => {
+    const isActive = tab.dataset.adminTab === name;
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+    if (isActive && focusTab) tab.focus();
+  });
+  adminTabPanels.forEach((panel) => {
+    panel.hidden = panel.dataset.adminTabPanel !== name;
+  });
+
+  return true;
+};
+
+adminTabs.forEach((tab) => {
+  tab.addEventListener('click', () => setActiveAdminTab(tab.dataset.adminTab));
+  tab.addEventListener('keydown', (event) => {
+    const currentIndex = adminTabs.indexOf(tab);
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % adminTabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + adminTabs.length) % adminTabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = adminTabs.length - 1;
+    else return;
+    event.preventDefault();
+    setActiveAdminTab(adminTabs[nextIndex].dataset.adminTab, true);
+  });
+});
+
+setActiveAdminTab('publish');
 
 updateResultFilesVisibility();
 
@@ -339,15 +585,11 @@ const deleteResultFiles = async (attachments) => {
   ));
 };
 
-const renderUpdates = async () => {
-  const snapshot = await getDocs(collection(db, 'siteUpdates'));
-  const updates = snapshot.docs
-    .map((record) => ({ id: record.id, ...record.data() }))
-    .sort((left, right) => (right.createdAt?.toMillis() || 0) - (left.createdAt?.toMillis() || 0));
-
-  contentList.replaceChildren();
+const renderUpdateList = (updates) => {
+  const list = eventList;
+  list.replaceChildren();
   if (!updates.length) {
-    contentList.append(makeElement('p', 'form-status', text('emptyContent')));
+    list.append(makeElement('p', 'form-status', text('emptyEvents')));
     return;
   }
 
@@ -371,6 +613,9 @@ const renderUpdates = async () => {
     const editButton = makeElement('button', 'btn btn-secondary', text('edit'));
     editButton.type = 'button';
     editButton.addEventListener('click', () => {
+      if (hasUnsavedContent() && !window.confirm(text('discardChanges'))) return;
+      resetContentForm();
+      setActiveAdminTab('publish');
       editingId = update.id;
       editingCreatedAt = update.createdAt;
       editingAttachments = Array.isArray(update.attachments) ? update.attachments.slice() : [];
@@ -382,7 +627,8 @@ const renderUpdates = async () => {
       contentForm.elements.status.value = update.status;
       resultFilesInput.value = '';
       updateResultFilesVisibility();
-      saveButton.textContent = document.documentElement.lang === 'kn' ? 'ಬದಲಾವಣೆ ಉಳಿಸಿ' : 'Save changes';
+      saveButton.dataset.i18n = 'admin.saveChanges';
+      saveButton.textContent = text('saveChanges');
       cancelEditButton.hidden = false;
       contentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -405,8 +651,19 @@ const renderUpdates = async () => {
 
     actions.append(editButton, deleteButton);
     card.append(heading, meta, body, actions);
-    contentList.append(card);
+    list.append(card);
   });
+};
+
+const renderUpdates = async () => {
+  const snapshot = await getDocs(collection(db, 'siteUpdates'));
+  const updates = snapshot.docs
+    .map((record) => ({ id: record.id, ...record.data() }))
+    .sort((left, right) => (right.createdAt?.toMillis() || 0) - (left.createdAt?.toMillis() || 0));
+
+  renderUpdateList(updates.filter((update) =>
+    update.status === 'published' && ['event', 'result'].includes(update.type)
+  ));
 };
 
 if (!isConfigured) {
