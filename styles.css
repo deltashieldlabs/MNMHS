@@ -3025,6 +3025,29 @@ h4 {
   border-radius: 18px;
   box-shadow: var(--surface-shadow);
   overflow: hidden;
+  position: relative;
+}
+
+.gallery-featured-image {
+  position: relative;
+  width: 100%;
+}
+
+.gallery-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(transparent, rgba(12, 31, 48, 0.88));
+  color: #fff;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.gallery-featured-image .gallery-caption {
+  padding-inline: 24px;
 }
 
 .contact-card {

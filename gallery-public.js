@@ -19,10 +19,17 @@ const createGalleryImage = (image, index) => {
   if (index % 5 === 2) item.classList.add('wide');
   const element = document.createElement('img');
   element.src = imageUrl.href;
-  element.alt = typeof image.alt === 'string' ? image.alt : '';
+  const description = typeof image.alt === 'string' ? image.alt.trim() : '';
+  element.alt = description;
   element.loading = 'lazy';
   element.decoding = 'async';
   item.append(element);
+  if (description) {
+    const caption = document.createElement('p');
+    caption.className = 'gallery-caption';
+    caption.textContent = description;
+    item.append(caption);
+  }
   return item;
 };
 
@@ -38,12 +45,13 @@ const loadGallery = async () => {
     const validImages = images.filter((image) =>
       image && typeof image.url === 'string' && typeof image.key === 'string'
     );
+    const gridImages = featuredContainer ? validImages.slice(1) : validImages;
     galleryContainers.forEach((container) => {
       const limit = Number(container.dataset.galleryLimit);
       const selectedImages = Number.isFinite(limit) && limit > 0
-        ? validImages.slice(0, limit)
-        : validImages;
-      setGalleryMessage(container, selectedImages.length ? null : 'empty');
+        ? gridImages.slice(0, limit)
+        : gridImages;
+      setGalleryMessage(container, validImages.length ? null : 'empty');
       selectedImages.forEach((image, index) => {
         const item = createGalleryImage(image, index);
         if (item) container.append(item);
@@ -54,7 +62,8 @@ const loadGallery = async () => {
       const featuredImage = createGalleryImage(validImages[0], 0);
       if (featuredImage) {
         featuredImage.classList.remove('gallery-item', 'tall', 'wide');
-        featuredContainer.replaceChildren(featuredImage.firstElementChild);
+        featuredImage.classList.add('gallery-featured-image');
+        featuredContainer.replaceChildren(featuredImage);
       }
     }
   } catch (error) {
