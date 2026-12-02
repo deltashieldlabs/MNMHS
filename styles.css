@@ -577,26 +577,6 @@ p {
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
-.gallery-item.tall {
-  grid-row: span 2;
-  min-height: 500px;
-}
-
-.gallery-item.wide {
-  grid-column: span 2;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.05);
-}
-
 .notice-box {
   background: linear-gradient(135deg, rgba(36, 95, 145, 0.08), rgba(75, 141, 187, 0.08));
   border: 1px solid var(--line);
@@ -871,13 +851,6 @@ textarea {
   .gallery-grid,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .gallery-item.tall,
-  .gallery-item.wide {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 260px;
   }
 
   .hero {
@@ -1397,10 +1370,6 @@ p {
   border: 1px solid #c5d3df;
   border-radius: 7px;
   box-shadow: 0 10px 25px rgba(22, 59, 93, 0.1);
-}
-
-.gallery-item.tall {
-  min-height: 536px;
 }
 
 .footer {
@@ -3025,29 +2994,170 @@ h4 {
   border-radius: 18px;
   box-shadow: var(--surface-shadow);
   overflow: hidden;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #fff;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: zoom-in;
 }
 
 .gallery-featured-image {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.gallery-item:focus-visible,
+.gallery-featured-image:focus-visible,
+.gallery-lightbox button:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.gallery-item img,
+.gallery-featured-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
 }
 
 .gallery-caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
   margin: 0;
-  padding: 28px 16px 14px;
-  background: linear-gradient(transparent, rgba(12, 31, 48, 0.88));
-  color: #fff;
+  padding: 12px 14px;
+  background: #fff;
+  color: var(--text);
   font-size: 0.92rem;
   line-height: 1.45;
 }
 
-.gallery-featured-image .gallery-caption {
-  padding-inline: 24px;
+.gallery-lightbox {
+  width: min(94vw, 1200px);
+  max-width: 1200px;
+  height: min(90vh, 900px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 54px 60px 20px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #071624;
+  color: #fff;
+}
+
+.gallery-lightbox::backdrop {
+  background: rgba(3, 12, 20, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.gallery-lightbox[open] {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 16px;
+}
+
+.gallery-lightbox figure {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.gallery-lightbox figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(90vh - 125px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gallery-lightbox figcaption {
+  max-height: 20%;
+  overflow: auto;
+  color: #fff;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.gallery-lightbox-control {
+  display: grid;
+  width: 48px;
+  height: 56px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.gallery-lightbox-control:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.8rem;
+}
+
+@media (max-width: 640px) {
+  .gallery-lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 52px 8px 18px;
+    border-radius: 0;
+  }
+
+  .gallery-lightbox[open] {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 4px;
+  }
+
+  .gallery-lightbox figure img {
+    max-height: calc(100vh - 140px);
+  }
+
+  .gallery-lightbox-control {
+    width: 36px;
+    height: 48px;
+    font-size: 2rem;
+  }
 }
 
 .contact-card {
