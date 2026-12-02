@@ -38,8 +38,14 @@ const saveButton = contentForm.querySelector('[type="submit"]');
 const resultFilesField = contentForm.querySelector('[data-result-files-field]');
 const resultFilesInput = contentForm.elements.resultFiles;
 const resultFilesList = contentForm.querySelector('[data-result-files-list]');
+const galleryForm = document.querySelector('[data-admin-gallery-form]');
+const galleryImageList = document.querySelector('[data-admin-gallery-list]');
+const galleryImageInput = galleryForm.elements.image;
+const galleryAltInput = galleryForm.elements.alt;
+const galleryUploadButton = galleryForm.querySelector('[type="submit"]');
 const maxResultFiles = 10;
 const maxResultFileSize = 5 * 1024 * 1024;
+const maxGalleryImageSize = 5 * 1024 * 1024;
 const copy = {
   en: {
     setup: 'Firebase is not configured. Complete the free setup in FIREBASE_SETUP.md and firebase-config.js.',
@@ -60,6 +66,16 @@ const copy = {
     loadError: 'Could not load records. Confirm this account is authorized in Firestore rules.',
     loadPermissionDenied: 'Firestore denied access. Publish the rules from firestore.rules in the same Firebase project used by this site.',
     emptyAlumni: 'No alumni registrations yet.',
+    galleryNoImages: 'No gallery images uploaded yet.',
+    galleryLoadError: 'Could not load gallery images.',
+    galleryServiceUnavailable: 'Gallery service is unavailable on this server. Run with Netlify Functions using "npx netlify dev" or deploy this version to Netlify.',
+    galleryUploadError: 'Could not upload this image.',
+    galleryUploadSuccess: 'Image uploaded to the gallery.',
+    galleryDeleteConfirm: 'Delete this image from the gallery?',
+    galleryDeleteSuccess: 'Image deleted from the gallery.',
+    galleryDeleteError: 'Could not delete this image.',
+    galleryFileError: 'Choose a JPEG, PNG, or WebP image no larger than 5 MB.',
+    galleryAltError: 'Add a short image description before uploading.',
     alumniTableLabel: 'Alumni registrations',
     alumniYearFilter: 'Filter by leaving year',
     alumniAllYears: 'All years',
@@ -116,6 +132,16 @@ const copy = {
     loadError: 'ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. Firestore ನಿಯಮಗಳಲ್ಲಿ ಈ ಖಾತೆಗೆ ಅನುಮತಿ ಇದೆಯೇ ಪರಿಶೀಲಿಸಿ.',
     loadPermissionDenied: 'Firestore ಪ್ರವೇಶವನ್ನು ನಿರಾಕರಿಸಿದೆ. ಈ ತಾಣ ಬಳಸುವ ಅದೇ Firebase ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ firestore.rules ನಿಯಮಗಳನ್ನು ಪ್ರಕಟಿಸಿ.',
     emptyAlumni: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿಗಳು ಇನ್ನೂ ಇಲ್ಲ.',
+    galleryNoImages: 'ಗ್ಯಾಲರಿಯಲ್ಲಿ ಇನ್ನೂ ಚಿತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿಲ್ಲ.',
+    galleryLoadError: 'ಗ್ಯಾಲರಿ ಚಿತ್ರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+    galleryServiceUnavailable: 'ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಗ್ಯಾಲರಿ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. "npx netlify dev" ಬಳಸಿ Netlify Functions ಜೊತೆಗೆ ರನ್ ಮಾಡಿ ಅಥವಾ ಈ ಆವೃತ್ತಿಯನ್ನು Netlifyಗೆ ಪ್ರಕಟಿಸಿ.',
+    galleryUploadError: 'ಈ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+    galleryUploadSuccess: 'ಚಿತ್ರವನ್ನು ಗ್ಯಾಲರಿಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ.',
+    galleryDeleteConfirm: 'ಈ ಚಿತ್ರವನ್ನು ಗ್ಯಾಲರಿಯಿಂದ ಅಳಿಸಬೇಕೇ?',
+    galleryDeleteSuccess: 'ಚಿತ್ರವನ್ನು ಗ್ಯಾಲರಿಯಿಂದ ಅಳಿಸಲಾಗಿದೆ.',
+    galleryDeleteError: 'ಈ ಚಿತ್ರವನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+    galleryFileError: '5 MB ಮೀರದ JPEG, PNG ಅಥವಾ WebP ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+    galleryAltError: 'ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಚಿತ್ರದ ಚಿಕ್ಕ ವಿವರಣೆ ನೀಡಿ.',
     alumniTableLabel: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ನೋಂದಣಿಗಳು',
     alumniYearFilter: 'ಶಾಲೆ ಬಿಟ್ಟ ವರ್ಷದಂತೆ ವಿಂಗಡಿಸಿ',
     alumniAllYears: 'ಎಲ್ಲಾ ವರ್ಷಗಳು',
@@ -579,6 +605,74 @@ const callResultFiles = async (method, body, file) => {
   return response.status === 204 ? null : response.json();
 };
 
+const callGalleryImages = async (method, { file, alt, key } = {}) => {
+  const token = await auth.currentUser.getIdToken();
+  const headers = { Authorization: `Bearer ${token}` };
+  let body;
+  if (file) {
+    headers['Content-Type'] = file.type || 'application/octet-stream';
+    headers['X-File-Name'] = encodeURIComponent(file.name);
+    headers['X-Image-Alt'] = encodeURIComponent(alt);
+    body = file;
+  } else if (key) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify({ key });
+  }
+
+  const response = await fetch('/.netlify/functions/gallery-images', { method, headers, body });
+  if (response.status === 204) return null;
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    if ([404, 501].includes(response.status)) {
+      throw new Error(text('galleryServiceUnavailable'));
+    }
+    throw new Error(result.error || `Gallery image request failed with HTTP ${response.status}.`);
+  }
+  return result;
+};
+
+const renderGalleryAdmin = async () => {
+  try {
+    const { images } = await callGalleryImages('GET');
+    galleryImageList.replaceChildren();
+    if (!Array.isArray(images) || !images.length) {
+      galleryImageList.append(makeElement('p', 'form-status', text('galleryNoImages')));
+      return true;
+    }
+
+    images.forEach((image) => {
+      const card = makeElement('article', 'admin-gallery-card');
+      const preview = document.createElement('img');
+      preview.src = image.url;
+      preview.alt = image.alt || '';
+      preview.loading = 'lazy';
+      const description = makeElement('p', '', image.alt || text('notProvided'));
+      const deleteButton = makeElement('button', 'btn btn-secondary', text('delete'));
+      deleteButton.type = 'button';
+      deleteButton.addEventListener('click', async () => {
+        if (!window.confirm(text('galleryDeleteConfirm'))) return;
+        deleteButton.disabled = true;
+        try {
+          await callGalleryImages('DELETE', { key: image.key });
+          if (await renderGalleryAdmin()) showStatus(text('galleryDeleteSuccess'));
+        } catch (error) {
+          console.error('Gallery image could not be deleted.', error);
+          showStatus(error.message || text('galleryDeleteError'), true);
+          deleteButton.disabled = false;
+        }
+      });
+      card.append(preview, description, deleteButton);
+      galleryImageList.append(card);
+    });
+    return true;
+  } catch (error) {
+    console.error('Gallery images could not be loaded.', error);
+    galleryImageList.replaceChildren(makeElement('p', 'form-status', text('galleryLoadError')));
+    showStatus(text('galleryLoadError'), true);
+    return false;
+  }
+};
+
 const deleteResultFiles = async (attachments) => {
   await Promise.all(attachments.map((attachment) =>
     callResultFiles('DELETE', { key: attachment.key })
@@ -672,6 +766,7 @@ if (!isConfigured) {
   dashboard.hidden = true;
   loginForm.querySelector('button[type="submit"]').disabled = true;
   resetPasswordButton.disabled = true;
+  galleryUploadButton.disabled = true;
   showStatus(text('setup'), true);
 } else {
   loginForm.addEventListener('submit', async (event) => {
@@ -738,7 +833,7 @@ if (!isConfigured) {
     verificationPanel.hidden = true;
     dashboard.hidden = false;
     try {
-      await Promise.all([renderAlumni(), renderUpdates()]);
+      await Promise.all([renderAlumni(), renderUpdates(), renderGalleryAdmin()]);
     } catch (error) {
       showLoadError(error);
     }
@@ -770,7 +865,7 @@ if (!isConfigured) {
         verificationPanel.hidden = true;
         dashboard.hidden = false;
         try {
-          await Promise.all([renderAlumni(), renderUpdates()]);
+          await Promise.all([renderAlumni(), renderUpdates(), renderGalleryAdmin()]);
         } catch (error) {
           showLoadError(error);
         }
@@ -794,6 +889,37 @@ if (!isConfigured) {
     }
   });
 }
+
+galleryForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const file = galleryImageInput.files[0];
+  const alt = galleryAltInput.value.trim();
+  if (!file || file.size <= 0 || file.size > maxGalleryImageSize) {
+    showStatus(text('galleryFileError'), true);
+    return;
+  }
+  if (!alt || alt.length > 200) {
+    showStatus(text('galleryAltError'), true);
+    galleryAltInput.focus();
+    return;
+  }
+  if (!auth?.currentUser?.emailVerified) {
+    showStatus(text('loadError'), true);
+    return;
+  }
+
+  galleryUploadButton.disabled = true;
+  try {
+    await callGalleryImages('POST', { file, alt });
+    galleryForm.reset();
+    if (await renderGalleryAdmin()) showStatus(text('galleryUploadSuccess'));
+  } catch (error) {
+    console.error('Gallery image could not be uploaded.', error);
+    showStatus(error.message || text('galleryUploadError'), true);
+  } finally {
+    galleryUploadButton.disabled = false;
+  }
+});
 
 contentForm.addEventListener('submit', async (event) => {
   event.preventDefault();

@@ -2520,7 +2520,7 @@ h4 {
 
 .admin-tablist {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 7px;
   border: 1px solid #d5e2ec;
@@ -2639,6 +2639,40 @@ h4 {
   overflow-x: auto;
   margin-top: 24px;
   background: #fff;
+}
+
+.admin-gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.admin-gallery-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbd9e4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.admin-gallery-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-gallery-card .btn {
+  width: 100%;
 }
 
 .admin-alumni-toolbar {
@@ -2774,7 +2808,7 @@ h4 {
   }
 
   .admin-tablist {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .admin-panel {
@@ -2960,6 +2994,30 @@ h4 {
 
 .gallery-grid {
   gap: clamp(12px, 2vw, 20px);
+}
+
+.gallery-grid [hidden],
+.gallery-featured [hidden] {
+  display: none !important;
+}
+
+.gallery-empty,
+.gallery-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.gallery-featured .gallery-empty,
+.gallery-featured .gallery-error {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid #c5d3df;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f0f6fa, #fbfcfd);
 }
 
 .gallery-item {
@@ -4067,7 +4125,7 @@ body:not(.lang-kn):not(.home-page):not(.admin-page) .page-intro > .eyebrow {
   }
 
   .admin-tablist {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
     padding: 4px;
   }

@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=fluid-design-v25" />
+    <link rel="stylesheet" href="styles.css?v=gallery-images-v1" />
   </head>
   <body class="home-page">
     <nav class="navbar">
@@ -243,10 +243,9 @@
             <h2 data-i18n="gallery.heading">A glimpse into our campus and activities.</h2>
           </div>
 
-          <div class="gallery-grid">
-            <div class="gallery-item tall"><img src="https://images.pexels.com/photos/40378006/pexels-photo-40378006.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Indian schoolchildren gathered in uniform for an outdoor assembly" /></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/3231359/pexels-photo-3231359.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Indian schoolgirls learning together in class" /></div>
-            <div class="gallery-item wide"><img src="https://images.pexels.com/photos/40377997/pexels-photo-40377997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Indian students at a school gathering" /></div>
+          <div class="gallery-grid" data-gallery-images data-gallery-limit="3">
+            <p class="gallery-empty" data-gallery-empty data-i18n="gallery.empty">School gallery photos will appear here.</p>
+            <p class="gallery-error" data-gallery-error data-i18n="gallery.error" hidden>Gallery photos could not be loaded. Please try again later.</p>
           </div>
         </div>
       </section>
@@ -343,6 +342,7 @@
       </form>
     </dialog>
 
-    <script src="script.js?v=scroll-header-v2"></script>
+    <script src="script.js?v=gallery-images-v1"></script>
+    <script type="module" src="gallery-public.js?v=gallery-images-v1"></script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
+import { jsonResponse, verifyAdmin } from '../shared/admin-auth.mjs';
 
 const store = () => getStore('mnm-result-files');
 const maxFileSize = 5 * 1024 * 1024;
@@ -9,43 +10,12 @@ const allowedTypes = {
   '.xls': { contentType: 'application/vnd.ms-excel', signature: [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1] }
 };
 
-const jsonResponse = (data, status = 200) => new Response(JSON.stringify(data), {
-  status,
-  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
-});
-
 const getConfig = () => {
   const { FIREBASE_WEB_API_KEY: apiKey, FIREBASE_PROJECT_ID: projectId } = process.env;
   if (!apiKey || !projectId) {
     throw new Error('FIREBASE_WEB_API_KEY and FIREBASE_PROJECT_ID must be configured for result file uploads.');
   }
   return { apiKey, projectId };
-};
-
-const verifyAdmin = async (request, apiKey) => {
-  const token = request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];
-  if (!token) return false;
-  const referer = `${new URL(request.url).origin}/`;
-
-  const response = await fetch(
-    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Referer: referer },
-      body: JSON.stringify({ idToken: token })
-    }
-  );
-  if (!response.ok) {
-    if ([400, 401, 403].includes(response.status)) return false;
-    throw new Error(`Firebase token verification failed with HTTP ${response.status}.`);
-  }
-
-  const { users = [] } = await response.json();
-  return users.some((user) =>
-    user.email === 'deltashieldlabs@gmail.com'
-    && user.emailVerified === true
-    && user.disabled !== true
-  );
 };
 
 const getFileName = (request) => {

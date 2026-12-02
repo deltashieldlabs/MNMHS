@@ -25,7 +25,7 @@ Admins can publish announcements, events and result summaries from `/admin.html`
 
 ## 3. Configure Netlify Functions and Blobs
 
-The site remains static, with one Netlify Function handling protected uploads/deletes and public downloads. Netlify Blobs stores the files; no service-account key or Firebase Storage is needed.
+The site remains static, with Netlify Functions handling protected uploads/deletes and public file delivery. Netlify Blobs stores result attachments and gallery images; no service-account key or Firebase Storage is needed.
 
 1. Keep `netlify.toml` and `package.json` in the site repository. Netlify uses them to deploy the static pages and package the function.
 2. In Netlify site settings, add these environment variables for Functions, then redeploy:
@@ -33,13 +33,13 @@ The site remains static, with one Netlify Function handling protected uploads/de
    - `FIREBASE_PROJECT_ID`: the Firebase Web app `projectId`.
    These identify the Firebase project and let the function verify Firebase ID tokens. Do not configure a service-account credential.
 3. Keep the Firebase project on Spark. Add the deployed HTTPS website hostname under Firebase Console → Authentication → Settings → Authorized domains. Add `localhost` there only if testing the browser locally.
-4. Deploy the site to Netlify and open `/admin.html` on the deployed HTTPS site. Sign in with the verified staff account; result-file upload needs the Netlify Function and will not work through a basic static-file server.
+4. Deploy the site to Netlify and open `/admin.html` on the deployed HTTPS site. Sign in with the verified staff account; result-file and gallery-image uploads need the Netlify Functions and will not work through a basic static-file server.
 5. To test locally with Netlify CLI, install the project dependencies with `npm install`, set the two variables in an untracked local `.env` file, then run `npx netlify dev`. Never commit `.env`.
 
 ## 4. Publish Firestore rules and use the admin panel
 
 Publish the updated `firestore.rules` in Firebase Console → Firestore Database → Rules. The rules now require bounded attachment metadata for result records; old result links can be replaced by editing the record and uploading files. Firestore security rules protect the data independently of the hosting provider.
 
-Admins can review alumni registrations and create, edit, publish, unpublish, or delete announcements, events, and results. The function only serves a file when its result record is currently published and lists that file.
+Admins can review alumni registrations and create, edit, publish, unpublish, or delete announcements, events, and results. The result-files function only serves a file when its result record is currently published and lists that file. The Gallery Images tab accepts JPEG, PNG, and WebP files up to 5 MB with a required accessible description; uploads appear on the gallery and homepage, and authorized admins can remove them. Gallery images are public, while upload and delete requests require the verified admin account.
 
 For privacy, do not publish student-identifiable results or sensitive alumni details. Publish only result summaries approved by the school.

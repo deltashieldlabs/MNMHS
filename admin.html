@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=admin-tabs-v12" />
+    <link rel="stylesheet" href="styles.css?v=admin-gallery-v2" />
   </head>
   <body class="admin-page">
     <nav class="navbar">
@@ -96,6 +96,7 @@
           <button class="admin-tab is-active" id="admin-publish-tab" type="button" role="tab" aria-selected="true" aria-controls="admin-publish-panel" tabindex="0" data-admin-tab="publish" data-i18n="admin.tab.publish">Publish</button>
           <button class="admin-tab" id="admin-events-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-events-panel" tabindex="-1" data-admin-tab="events" data-i18n="admin.tab.events">Events</button>
           <button class="admin-tab" id="admin-alumni-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-alumni-panel" tabindex="-1" data-admin-tab="alumni" data-i18n="admin.tab.alumni">Alumni Register</button>
+          <button class="admin-tab" id="admin-gallery-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-gallery-panel" tabindex="-1" data-admin-tab="gallery" data-i18n="admin.tab.gallery">Gallery Images</button>
         </div>
 
         <div class="admin-tab-panel" id="admin-publish-panel" role="tabpanel" aria-labelledby="admin-publish-tab" tabindex="0" data-admin-tab-panel="publish">
@@ -163,6 +164,29 @@
             <div class="admin-record-list" data-admin-alumni-list></div>
           </section>
         </div>
+
+        <div class="admin-tab-panel" id="admin-gallery-panel" role="tabpanel" aria-labelledby="admin-gallery-tab" tabindex="0" data-admin-tab-panel="gallery" hidden>
+          <section class="contact-card admin-panel">
+            <h2 data-i18n="admin.galleryHeading">Gallery images</h2>
+            <p class="admin-tab-description" data-i18n="admin.galleryDescription">Upload school photos to display on the Gallery page and homepage. You can remove photos here.</p>
+            <form class="admin-form" data-admin-gallery-form>
+              <div>
+                <label for="admin-gallery-file" data-i18n="admin.galleryFileLabel">Choose image</label>
+                <input class="field" id="admin-gallery-file" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required />
+                <small data-i18n="admin.galleryFileHint">JPEG, PNG, or WebP; maximum 5 MB per image.</small>
+              </div>
+              <div>
+                <label for="admin-gallery-alt" data-i18n="admin.galleryAltLabel">Image description</label>
+                <input class="field" id="admin-gallery-alt" name="alt" type="text" maxlength="200" required />
+                <small data-i18n="admin.galleryAltHint">A short description helps visitors using screen readers.</small>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" data-i18n="admin.galleryUpload">Upload image</button>
+              </div>
+            </form>
+            <div class="admin-gallery-list" data-admin-gallery-list></div>
+          </section>
+        </div>
       </div>
 
     </main>
@@ -198,7 +222,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=admin-tabs-v6"></script>
-    <script type="module" src="firebase-admin.js?v=admin-tabs-v13"></script>
+    <script src="script.js?v=admin-gallery-v1"></script>
+    <script type="module" src="firebase-admin.js?v=admin-gallery-v4"></script>
   </body>
 </html>
